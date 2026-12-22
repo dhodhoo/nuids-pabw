@@ -1,0 +1,36 @@
+:root {
+  --bg:#F6F8FC; --surface:#FFF; --surface-alt:#EBF0F8;
+  --border:#CDD6E5; --border-input:#6B7C99;
+  --text:#152036; --text-muted:#4B5A75;
+  --primary:#1D4ED8; --primary-hover:#1E40AF; --primary-press:#1E3A8A; --on-primary:#FFF;
+  --primary-50:#EFF6FF; --primary-100:#DBEAFE; --primary-200:#BFDBFE; --primary-300:#93C5FD;
+  --primary-400:#60A5FA; --primary-500:#3B82F6; --primary-700:#1E40AF; --primary-800:#1E3A8A; --primary-900:#172554;
+  --ok-fg:#17603A; --ok-bg:#E3F4EA; --ok-line:#8FCBA8;
+  --warn-fg:#7A4B00; --warn-bg:#FFF1CC; --warn-line:#E5BC55;
+  --danger-fg:#9B1C1C; --danger-bg:#FDE5E5; --danger-line:#EE9C9C;
+  --over-fg:#5B2A86; --over-bg:#F1E6FA; --over-line:#C3A0E0;
+  --info-fg:#1D4E9E; --info-bg:#E6EFFC; --info-line:#9BBAEA;
+  --focus:#B45309;
+  --font:"Plus Jakarta Sans",system-ui,sans-serif;
+  --radius-xs:4px; --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:24px; --radius-full:999px;
+  --shadow-1:0 2px 8px rgb(21 32 54/.10); --shadow-2:0 12px 32px rgb(21 32 54/.20);
+  --tap:48px;
+  --ease:cubic-bezier(.2,0,0,1);
+  --dur-press:120ms; --dur-toggle:200ms; --dur-sheet:300ms;
+  --z-bar:10; --z-dropdown:20; --z-scrim:30; --z-dialog:40; --z-toast:50;
+  --chart-median:#17603A; --chart-sd2:#A86800; --chart-sd3:#9B1C1C; --chart-child:#1D4ED8;
+}
+:root[data-theme="dark"] {
+  --bg:#0E1524; --surface:#161F32; --surface-alt:#1F2A40;
+  --border:#33415C; --border-input:#7B8CAB;
+  --text:#E8EEF9; --text-muted:#AAB8D0;
+  --primary:#93C5FD; --primary-hover:#BFDBFE; --primary-press:#DBEAFE; --on-primary:#172554;
+  --primary-50:#14264A; --primary-100:#1F2A40; --primary-200:#33415C; --primary-300:#93C5FD;
+  --primary-400:#60A5FA; --primary-500:#3B82F6; --primary-700:#BFDBFE; --primary-800:#DBEAFE; --primary-900:#E8EEF9;
+  --ok-fg:#8FE0B0; --ok-bg:#12331F; --ok-line:#2F6B47;
+  --warn-fg:#FFD57A; --warn-bg:#3A2A05; --warn-line:#806016;
+  --danger-fg:#FFADAD; --danger-bg:#401616; --danger-line:#8C3636;
+  --over-fg:#D7B5F5; --over-bg:#2D1A40; --over-line:#654087;
+  --info-fg:#A9C8FF; --info-bg:#14264A; --info-line:#355A99;
+  --focus:#FBBF24;
+}
