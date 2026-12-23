@@ -8,23 +8,14 @@ import { ChildCard } from '../../components/ChildCard'
 import { Field } from '../../components/Field'
 import { KaderLayout } from '../../components/KaderLayout'
 import { Stepper } from '../../components/Stepper'
-import { formatRupiah } from '../../lib/format'
-import { useStore } from '../../lib/store'
-import type { Condition } from '../../lib/types'
-import { readDraft, writeDraft, type Draft } from './draft'
-
-const CONDITIONS: { value: Condition; label: string }[] = [
-  { value: 'sehat', label: 'Sehat' },
-  { value: 'batuk-pilek', label: 'Batuk / pilek' },
-  { value: 'demam', label: 'Demam' },
-]
+import { childById } from '../../data'
 
 export function VisitStep2Page() {
-  const { childId = '' } = useParams()
+  const { childId } = useParams()
   const navigate = useNavigate()
-  const { childById } = useStore()
-  const child = childById(childId)
-  const [draft, setDraft] = useState<Draft>(() => readDraft(childId))
+  const child = childById(childId ?? '')
+  const [condition, setCondition] = useState('sehat')
+  const [notes, setNotes] = useState('')
 
   if (!child) {
     return (
@@ -34,21 +25,16 @@ export function VisitStep2Page() {
     )
   }
 
-  const save = (next: 'kembali' | 'tinjau') => {
-    writeDraft(child.id, draft)
-    navigate(next === 'kembali' ? `/kader/kunjungan/${child.id}` : `/kader/kunjungan/${child.id}/tinjau`)
-  }
-
   return (
     <KaderLayout
       title="Catat kunjungan"
       back={`/kader/kunjungan/${child.id}`}
       action={
         <>
-          <Button variant="secondary" onClick={() => save('kembali')}>
+          <Button variant="secondary" onClick={() => navigate(`/kader/kunjungan/${child.id}`)}>
             Kembali
           </Button>
-          <Button onClick={() => save('tinjau')}>Lanjut ke tinjauan</Button>
+          <Button onClick={() => navigate(`/kader/kunjungan/${child.id}/tinjau`)}>Lanjut ke tinjauan</Button>
         </>
       }
     >
@@ -61,17 +47,30 @@ export function VisitStep2Page() {
             Kondisi anak
           </legend>
           <div className="segment" role="group" aria-label="Kondisi anak">
-            {CONDITIONS.map((c) => (
-              <button
-                key={c.value}
-                type="button"
-                className="segment__item"
-                aria-pressed={draft.condition === c.value}
-                onClick={() => setDraft({ ...draft, condition: c.value })}
-              >
-                {c.label}
-              </button>
-            ))}
+            <button
+              type="button"
+              className="segment__item"
+              aria-pressed={condition === 'sehat'}
+              onClick={() => setCondition('sehat')}
+            >
+              Sehat
+            </button>
+            <button
+              type="button"
+              className="segment__item"
+              aria-pressed={condition === 'batuk-pilek'}
+              onClick={() => setCondition('batuk-pilek')}
+            >
+              Batuk / pilek
+            </button>
+            <button
+              type="button"
+              className="segment__item"
+              aria-pressed={condition === 'demam'}
+              onClick={() => setCondition('demam')}
+            >
+              Demam
+            </button>
           </div>
         </fieldset>
 
@@ -81,8 +80,8 @@ export function VisitStep2Page() {
             rows={3}
             maxLength={300}
             placeholder="Misalnya nafsu makan, keluhan, atau saran untuk orang tua"
-            value={draft.notes}
-            onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
           />
         </Field>
 
@@ -94,18 +93,24 @@ export function VisitStep2Page() {
             <span className="sub">Terisi otomatis</span>
           </div>
           <dl style={{ margin: '12px 0 0' }}>
-            {[
-              ['Alergi', child.allergies],
-              ['Preferensi', child.preferences],
-              ['Anggaran harian', formatRupiah(child.dailyBudget)],
-            ].map(([k, v]) => (
-              <div key={k} className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
-                <dt className="sub">{k}</dt>
-                <dd className="body-sm" style={{ margin: 0, fontWeight: 600, textAlign: 'right' }}>
-                  {v}
-                </dd>
-              </div>
-            ))}
+            <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+              <dt className="sub">Alergi</dt>
+              <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+                {child.allergies}
+              </dd>
+            </div>
+            <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+              <dt className="sub">Preferensi</dt>
+              <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+                {child.preferences}
+              </dd>
+            </div>
+            <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+              <dt className="sub">Anggaran harian</dt>
+              <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+                {child.dailyBudget}
+              </dd>
+            </div>
           </dl>
           <p className="sub" style={{ marginTop: 4 }}>
             Dipakai untuk menyusun menu yang sesuai. Data ini sudah terisi dari profil anak.

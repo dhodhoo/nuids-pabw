@@ -1,23 +1,20 @@
 import type { ReactNode } from 'react'
-import { initials, monthsLabel } from '../lib/format'
-import { ageInMonths } from '../lib/zscore'
-import type { Child } from '../lib/types'
+import type { Child } from '../data'
 
 interface Props {
   child: Child
   meta?: ReactNode
   right?: ReactNode
-  selected?: boolean
   onClick?: () => void
   compact?: boolean
 }
 
-export function ChildCard({ child, meta, right, selected, onClick, compact }: Props) {
-  const age = monthsLabel(ageInMonths(child.birthDate, new Date()))
-  const content = (
+// Kartu anak: avatar, nama, umur, nama ibu, posyandu, dan lencana status.
+export function ChildCard({ child, meta, right, onClick, compact }: Props) {
+  const isi = (
     <>
       <span className="avatar" aria-hidden="true">
-        {initials(child.name)}
+        {child.initials}
       </span>
       <span className="grow">
         <span className="row row--between" style={{ alignItems: 'flex-start', gap: 8 }}>
@@ -25,7 +22,9 @@ export function ChildCard({ child, meta, right, selected, onClick, compact }: Pr
           {right}
         </span>
         <span className="childcard__meta" style={{ display: 'block' }}>
-          {compact ? `${age} · Ibu ${child.motherName}` : `${age} · Ibu ${child.motherName} · ${child.posyandu}`}
+          {compact
+            ? `${child.age} · Ibu ${child.motherName}`
+            : `${child.age} · Ibu ${child.motherName} · ${child.posyandu}`}
         </span>
         {meta ? (
           <span className="childcard__meta" style={{ display: 'block' }}>
@@ -35,13 +34,13 @@ export function ChildCard({ child, meta, right, selected, onClick, compact }: Pr
       </span>
     </>
   )
-  const cls = `childcard${selected ? ' childcard--selected' : ''}`
+
   if (onClick) {
     return (
-      <button type="button" className={cls} onClick={onClick} aria-pressed={selected}>
-        {content}
+      <button type="button" className="childcard" onClick={onClick}>
+        {isi}
       </button>
     )
   }
-  return <div className={cls}>{content}</div>
+  return <div className="childcard">{isi}</div>
 }

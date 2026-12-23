@@ -1,25 +1,22 @@
 // Dua halaman Kader sederhana:
 // - ChildrenPage : daftar semua anak (cari + klik untuk lihat hasil)
-// - SyncPage     : ringkasan data dummy di memori (tidak ada penyimpanan)
+// - SyncPage     : ringkasan data dummy (tidak ada penyimpanan)
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChildCard } from '../../components/ChildCard'
 import { KaderLayout } from '../../components/KaderLayout'
 import { StatusBadge } from '../../components/StatusBadge'
-import { formatDate, formatDecimal } from '../../lib/format'
-import { alertStatus } from '../../lib/status'
-import { useStore } from '../../lib/store'
+import { children, escalations, latestVisit } from '../../data'
 
 export function ChildrenPage() {
-  const { state, latestVisitOf } = useStore()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
 
-  const children = state.children.filter((c) => {
-    const q = query.trim().toLowerCase()
-    return !q || c.name.toLowerCase().includes(q) || c.nik.includes(q)
-  })
+  const keyword = query.trim().toLowerCase()
+  const hasil = children.filter(
+    (c) => !keyword || c.name.toLowerCase().includes(keyword) || c.nik.includes(keyword),
+  )
 
   return (
     <KaderLayout title="Anak" back={false}>
@@ -32,28 +29,20 @@ export function ChildrenPage() {
         onChange={(e) => setQuery(e.target.value)}
       />
       <div className="card-grid">
-        {children.map((c) => {
-          const v = latestVisitOf(c.id)
+        {hasil.map((c) => {
+          const v = latestVisit(c)
           return (
             <ChildCard
               key={c.id}
               child={c}
-              onClick={() => navigate(v ? `/kader/hasil/${v.id}` : `/kader/kunjungan/${c.id}`)}
-              meta={
-                v
-                  ? `Ukur terakhir ${formatDate(v.date)} · ${formatDecimal(v.weightKg)} kg · ${v.heightCm} cm`
-                  : 'Belum ada pengukuran. Catat pengukuran pertama.'
-              }
-              right={
-                v ? (
-                  <StatusBadge label={v.result.alertLabel} status={alertStatus(v.result.alert)} size="sm" />
-                ) : undefined
-              }
+              onClick={() => navigate(`/kader/hasil/${c.id}`)}
+              meta={`Ukur terakhir ${v.date} · ${v.weightKg} kg · ${v.heightCm} cm`}
+              right={<StatusBadge label={v.alertLabel} status={v.alert === 'konsultasi' ? 'danger' : v.alert === 'pemantauan' ? 'warn' : 'ok'} size="sm" />}
             />
           )
         })}
       </div>
-      {children.length === 0 ? (
+      {hasil.length === 0 ? (
         <div className="card" style={{ textAlign: 'center' }}>
           <p className="h3">Anak tidak ditemukan</p>
           <p className="sub" style={{ marginTop: 4 }}>
@@ -66,11 +55,10 @@ export function ChildrenPage() {
 }
 
 export function SyncPage() {
-  const { state } = useStore()
   const [online] = useState(() => navigator.onLine)
   return (
     <KaderLayout title="Sinkron" back={false}>
-      <div className={`callout ${online ? 'callout--ok' : 'callout--warn'}`}>
+      <div className={'callout ' + (online ? 'callout--ok' : 'callout--warn')}>
         <span className="callout__icon" aria-hidden="true">
           {online ? '✓' : '!'}
         </span>
@@ -89,24 +77,30 @@ export function SyncPage() {
           Ringkasan data lokal
         </h2>
         <dl style={{ margin: '12px 0 0' }}>
-          {[
-            ['Anak', state.children.length],
-            ['Kunjungan tercatat', state.visits.length],
-            ['Kasus eskalasi', state.escalations.length],
-          ].map(([k, v]) => (
-            <div key={k} className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
-              <dt className="sub">{k}</dt>
-              <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
-                {v}
-              </dd>
-            </div>
-          ))}
+          <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+            <dt className="sub">Anak</dt>
+            <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+              {children.length}
+            </dd>
+          </div>
+          <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+            <dt className="sub">Kunjungan tercatat</dt>
+            <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+              {children.reduce((jumlah, c) => jumlah + c.visits.length, 0)}
+            </dd>
+          </div>
+          <div className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+            <dt className="sub">Kasus eskalasi</dt>
+            <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
+              {escalations.length}
+            </dd>
+          </div>
         </dl>
       </section>
 
       <p className="sub">
-        Prototipe ini memakai data dummy di memori React: perubahan hilang saat halaman di-refresh. Pada sistem
-        lengkap, data dikirim ke REST API NestJS dan disimpan di Supabase.
+        Prototipe ini memakai data dummy statis di file data.ts. Tidak ada penyimpanan; refresh halaman mengembalikan
+        tampilan ke data awal.
       </p>
     </KaderLayout>
   )

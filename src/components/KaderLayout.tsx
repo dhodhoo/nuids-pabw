@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { Bell, ListChecks, Moon, RefreshCw, Sun, UserRound } from 'lucide-react'
 import { AppBar } from './AppBar'
 import { BottomNav } from './BottomNav'
-import { useStore } from '../lib/store'
+import { notifications } from '../data'
 
 const NAV = [
   { to: '/kader/antrean', label: 'Antrean', Icon: ListChecks },
@@ -19,18 +20,20 @@ interface Props {
   action?: ReactNode
 }
 
-/**
- * Kerangka halaman Kader.
- * < 1024px: app bar + konten satu kolom + navigasi bawah.
- * ≥ 1024px: sidebar 248px + konten lebar (maks. 1040px).
- */
+// Kerangka halaman Kader.
+// < 1024px : app bar + konten + navigasi bawah
+// >= 1024px: sidebar 248px + konten lebar
 export function KaderLayout({ title, back, children, action }: Props) {
   const navigate = useNavigate()
-  const { state, setTheme } = useStore()
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
+  const unread = notifications.filter((n) => n.audience === 'kader' && !n.read).length
 
-  // Hitung notifikasi Kader yang belum dibaca (untuk angka di ikon lonceng).
-  const unread = state.notifications.filter((n) => n.audience === 'kader' && !n.read).length
-  const dark = state.theme === 'dark'
+  // Ganti tema terang/gelap: cukup ubah atribut data-theme di <html>.
+  function toggleTheme() {
+    const next = !dark
+    setDark(next)
+    document.documentElement.dataset.theme = next ? 'dark' : ''
+  }
 
   return (
     <div className="app-shell">
@@ -86,7 +89,7 @@ export function KaderLayout({ title, back, children, action }: Props) {
                 type="button"
                 className="iconbtn"
                 aria-label={dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-                onClick={() => setTheme(dark ? 'light' : 'dark')}
+                onClick={toggleTheme}
               >
                 {dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
               </button>

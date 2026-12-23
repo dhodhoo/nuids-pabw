@@ -8,6 +8,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   block?: boolean
 }
 
+// Tombol standar. Hanya mengatur tampilan, logika klik ada di halaman.
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -19,18 +20,15 @@ export function Button({
   className = '',
   ...rest
 }: Props) {
-  const cls = [
-    'btn',
-    variant === 'secondary' ? 'btn--secondary' : '',
-    variant === 'danger' ? 'btn--danger' : '',
-    size === 'sm' ? 'btn--sm' : '',
-    block ? 'btn--block' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+  let cls = 'btn'
+  if (variant === 'secondary') cls += ' btn--secondary'
+  if (variant === 'danger') cls += ' btn--danger'
+  if (size === 'sm') cls += ' btn--sm'
+  if (block) cls += ' btn--block'
+  if (className) cls += ' ' + className
+
   return (
-    <button type="button" className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
+    <button type="button" className={cls} disabled={disabled || loading} {...rest}>
       {loading ? (
         <>
           <span className="spinner" aria-hidden="true" />

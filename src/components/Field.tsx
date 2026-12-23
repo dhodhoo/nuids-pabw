@@ -9,14 +9,14 @@ interface Props {
   children: ReactNode
 }
 
-/** Pembungkus input: label di atas, satuan menempel, pesan galat 13px. */
+// Pembungkus input: label di atas, satuan menempel (kg/cm), pesan bantuan atau galat.
 export function Field({ label, htmlFor, unit, helper, error, children }: Props) {
   return (
     <div className="field">
       <label className="field__label" htmlFor={htmlFor}>
         {label}
       </label>
-      <div className={`field__control${error ? ' field__control--error' : ''}`}>
+      <div className={'field__control' + (error ? ' field__control--error' : '')}>
         {children}
         {unit ? <span className="field__unit">{unit}</span> : null}
       </div>

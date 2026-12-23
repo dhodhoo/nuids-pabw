@@ -21,7 +21,7 @@ Deploy Vercel: `vercel --prod` (framework Vite terdeteksi otomatis).
 | `/kader/kunjungan/:childId` | Langkah 1: Pengukuran |
 | `/kader/kunjungan/:childId/kondisi` | Langkah 2: Kondisi & catatan |
 | `/kader/kunjungan/:childId/tinjau` | Langkah 3: Tinjau + dialog konfirmasi |
-| `/kader/hasil/:visitId` | Hasil pertumbuhan (z-score, grafik, ajukan eskalasi) |
+| `/kader/hasil/:childId` | Hasil pertumbuhan (z-score, grafik, ajukan eskalasi) |
 | `/kader/eskalasi/:childId` | Form eskalasi / cegah duplikasi |
 | `/kader/eskalasi/terkirim` | Status "Menunggu Telaah" |
 | `/kader/notifikasi` | Notifikasi Kader |
@@ -31,15 +31,10 @@ Deploy Vercel: `vercel --prod` (framework Vite terdeteksi otomatis).
 
 ```
 src/
-  lib/
-    types.ts       bentuk data (anak, kunjungan, eskalasi)
-    seed.ts        DATA DUMMY awal (ubah data contoh di sini)
-    store.tsx      state aplikasi (useReducer + Context, di memori)
-    zscore.ts      hitung z-score & Growth Alert (Permenkes 2/2020)
-    reference.ts   tabel rujukan median/SD + interpolasi
-    status.ts      helper warna/label status
-    format.ts      format tanggal, angka, rupiah
-  components/      komponen tampilan (Button, StatusBadge, GrowthChart, dll)
+  data.ts          SEMUA DATA DUMMY STATIS (anak, kunjungan, eskalasi, notifikasi)
+  App.tsx          daftar URL (Routes)
+  main.tsx         titik masuk React + BrowserRouter
+  components/      komponen tampilan (Button, ChildCard, Field, StatusBadge, GrowthChart, dll)
   features/
     pengukuran/    SD-03: antrean, 3 langkah form, hasil
     eskalasi/      SD-06: form eskalasi, status, notifikasi
@@ -51,7 +46,7 @@ src/
 
 ## Penting untuk dijelaskan
 
-- **Data dummy di memori.** Semua data ada di `src/lib/seed.ts` dan disimpan di state React (`useReducer`). Tidak ada localStorage/backend; refresh halaman mengembalikan data ke contoh awal.
-- **Z-score di klien.** `src/lib/zscore.ts` memakai tabel rujukan sederhana di `reference.ts` (versi `simulasi-permenkes-2-2020-v1`). Di sistem final, perhitungan pindah ke backend NestJS.
-- **Alur data:** `seed.ts` -> `store.tsx` (`useStore()`) -> halaman -> aksi (`addVisit`, `addEscalation`, `startReview`) -> `reducer` mengubah state -> tampilan diperbarui.
+- **Semua data statis di `src/data.ts`.** Nama anak, umur, tanggal, berat, tinggi, z-score, status, dan titik grafik ditulis langsung sebagai teks. Tidak ada perhitungan, tidak ada backend, tidak ada localStorage.
+- **Interaksi hanya tampilan.** Pencarian, filter, pilih kartu, pindah langkah, dialog konfirmasi, toast, dan tombol "Mulai telaah" memakai `useState` biasa di halaman. Refresh halaman mengembalikan tampilan ke data awal.
+- **Grafik pertumbuhan statis.** `GrowthChart.tsx` hanya menggambar garis SVG dari koordinat teks yang sudah jadi (tidak ada rumus di komponen).
 - **Responsif:** < 1024px memakai app bar + navigasi bawah; >= 1024px memakai sidebar 248px. Titik henti: < 600px satu kolom, 600–1023px dua kolom, >= 1024px sidebar.

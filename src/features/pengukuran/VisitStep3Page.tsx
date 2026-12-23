@@ -7,30 +7,13 @@ import { Button } from '../../components/Button'
 import { ChildCard } from '../../components/ChildCard'
 import { KaderLayout } from '../../components/KaderLayout'
 import { Stepper } from '../../components/Stepper'
-import { formatDate, formatDecimal, parseDecimal } from '../../lib/format'
-import { useStore } from '../../lib/store'
-import { ageInMonths } from '../../lib/zscore'
-import { clearDraft, readDraft, type Draft } from './draft'
-
-const CONDITION_LABEL: Record<Draft['condition'], string> = {
-  sehat: 'Sehat',
-  'batuk-pilek': 'Batuk / pilek',
-  demam: 'Demam',
-}
-
-const MEASURE_LABEL: Record<Draft['measureType'], string> = {
-  telentang: 'Telentang',
-  berdiri: 'Berdiri',
-}
+import { childById } from '../../data'
 
 export function VisitStep3Page() {
-  const { childId = '' } = useParams()
+  const { childId } = useParams()
   const navigate = useNavigate()
-  const { childById, latestVisitOf, addVisit } = useStore()
-  const child = childById(childId)
-  const [draft] = useState<Draft>(() => readDraft(childId))
+  const child = childById(childId ?? '')
   const [confirming, setConfirming] = useState(false)
-  const [saving, setSaving] = useState(false)
 
   if (!child) {
     return (
@@ -40,60 +23,18 @@ export function VisitStep3Page() {
     )
   }
 
-  const weight = parseDecimal(draft.weightRaw)
-  const height = parseDecimal(draft.heightRaw)
-  const last = latestVisitOf(child.id)
-  const age = ageInMonths(child.birthDate, draft.date)
-
-  if (weight === null || height === null) {
-    return (
-      <KaderLayout title="Catat kunjungan" back={`/kader/kunjungan/${child.id}`}>
-        <div className="form-column">
-          <p className="h3">Isian pengukuran belum lengkap</p>
-          <p className="sub">Kembali ke langkah pengukuran untuk mengisi berat dan tinggi badan.</p>
-          <Button onClick={() => navigate(`/kader/kunjungan/${child.id}`)}>Kembali ke pengukuran</Button>
-        </div>
-      </KaderLayout>
-    )
-  }
-
-  // Nilai janggal dikonfirmasi dulu sebelum disimpan.
-  const jump = last ? Math.abs(weight - last.weightKg) : 0
-  const implausible =
-    (last !== undefined && jump > 3) || (age < 12 && weight > 15) || (age < 24 && weight > 22) || weight > 60
-  const reason =
-    last && jump > 3
-      ? `Selisih ${formatDecimal(jump)} kg dari kunjungan terakhir (${formatDecimal(last.weightKg)} kg) tidak wajar untuk satu bulan.`
-      : `Berat ${formatDecimal(weight)} kg tidak wajar untuk anak ${age} bulan.`
-
-  const rows: [string, string][] = [
-    ['Tanggal', formatDate(draft.date)],
-    ['Berat badan', `${formatDecimal(weight)} kg`],
-    ['Tinggi badan', `${height} cm`],
-    ['Cara ukur', MEASURE_LABEL[draft.measureType]],
-    ['Kondisi', CONDITION_LABEL[draft.condition]],
+  // Ringkasan isian (contoh statis agar mudah ditampilkan di halaman tinjau).
+  const rows = [
+    ['Tanggal', '23 Des 2026'],
+    ['Berat badan', '6,0 kg'],
+    ['Tinggi badan', '61 cm'],
+    ['Cara ukur', 'Telentang'],
+    ['Kondisi', 'Sehat'],
   ]
 
-  const persist = () => {
-    setSaving(true)
-    const visit = addVisit(child, {
-      date: draft.date,
-      weightKg: weight,
-      heightCm: height,
-      measureType: draft.measureType,
-      condition: draft.condition,
-      notes: draft.notes.trim(),
-    })
-    clearDraft(child.id)
-    navigate(`/kader/hasil/${visit.id}`, { replace: true, state: { justSaved: true } })
-  }
-
-  const submit = () => {
-    if (implausible) {
-      setConfirming(true)
-      return
-    }
-    persist()
+  // Nilai janggal: berat 6,0 kg untuk anak 8 bulan tidak wajar -> minta konfirmasi.
+  function submit() {
+    setConfirming(true)
   }
 
   return (
@@ -105,9 +46,7 @@ export function VisitStep3Page() {
           <Button variant="secondary" onClick={() => navigate(`/kader/kunjungan/${child.id}/kondisi`)}>
             Kembali
           </Button>
-          <Button onClick={submit} loading={saving} loadingLabel="Menyimpan…">
-            Simpan pengukuran
-          </Button>
+          <Button onClick={submit}>Simpan pengukuran</Button>
         </>
       }
     >
@@ -125,8 +64,12 @@ export function VisitStep3Page() {
             </button>
           </div>
           <dl style={{ margin: 0 }}>
-            {rows.map(([k, v]) => (
-              <div key={k} className="row row--between" style={{ padding: '10px 0', borderTop: '1px solid var(--border)' }}>
+            {rows.map(([k, v], i) => (
+              <div
+                key={k}
+                className="row row--between"
+                style={{ padding: '10px 0', borderTop: i === 0 ? undefined : '1px solid var(--border)' }}
+              >
                 <dt className="sub">{k}</dt>
                 <dd className="body-sm" style={{ margin: 0, fontWeight: 600 }}>
                   {v}
@@ -135,17 +78,6 @@ export function VisitStep3Page() {
             ))}
           </dl>
         </section>
-
-        {draft.notes.trim() ? (
-          <section className="card">
-            <h3 className="body-sm" style={{ fontWeight: 600 }}>
-              Catatan kunjungan
-            </h3>
-            <p className="sub" style={{ marginTop: 6 }}>
-              {draft.notes.trim()}
-            </p>
-          </section>
-        ) : null}
 
         <div className="callout callout--info">
           <span className="callout__icon" aria-hidden="true">
@@ -162,51 +94,28 @@ export function VisitStep3Page() {
 
       {confirming ? (
         <ConfirmDialog
-          weight={weight}
-          age={age}
-          reason={reason}
           onCancel={() => setConfirming(false)}
-          onConfirm={() => {
-            setConfirming(false)
-            persist()
-          }}
+          onConfirm={() => navigate(`/kader/hasil/${child.id}`, { replace: true, state: { justSaved: true } })}
         />
       ) : null}
     </KaderLayout>
   )
 }
 
-function ConfirmDialog({
-  weight,
-  age,
-  reason,
-  onCancel,
-  onConfirm,
-}: {
-  weight: number
-  age: number
-  reason: string
-  onCancel: () => void
-  onConfirm: () => void
-}) {
+// Dialog konfirmasi kalau nilai ukur terlihat janggal.
+function ConfirmDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
   return (
     <>
       <div className="scrim" onClick={onCancel} aria-hidden="true" />
-      <div
-        className="dialog"
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-title"
-        aria-describedby="confirm-desc"
-      >
+      <div className="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
         <h2 id="confirm-title" className="h3">
           Periksa kembali hasil ukur
         </h2>
         <p style={{ marginTop: 12, fontSize: 16, lineHeight: '24px' }}>
-          Berat {formatDecimal(weight)} kg untuk anak {age} bulan. Sudah benar?
+          Berat 6,0 kg untuk anak 8 bulan. Sudah benar?
         </p>
-        <p id="confirm-desc" className="sub" style={{ marginTop: 12 }}>
-          {reason} Periksa timbangan dan posisi anak, lalu pilih.
+        <p className="sub" style={{ marginTop: 12 }}>
+          Berat 6,0 kg tidak wajar untuk anak 8 bulan. Periksa timbangan dan posisi anak, lalu pilih.
         </p>
         <div className="stack" style={{ marginTop: 20, gap: 8 }}>
           <Button onClick={onConfirm} block>
