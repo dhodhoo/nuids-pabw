@@ -54,4 +54,4 @@ src/
 - **Data dummy di memori.** Semua data ada di `src/lib/seed.ts` dan disimpan di state React (`useReducer`). Tidak ada localStorage/backend; refresh halaman mengembalikan data ke contoh awal.
 - **Z-score di klien.** `src/lib/zscore.ts` memakai tabel rujukan sederhana di `reference.ts` (versi `simulasi-permenkes-2-2020-v1`). Di sistem final, perhitungan pindah ke backend NestJS.
 - **Alur data:** `seed.ts` -> `store.tsx` (`useStore()`) -> halaman -> aksi (`addVisit`, `addEscalation`, `startReview`) -> `reducer` mengubah state -> tampilan diperbarui.
-- **Responsif:** < 1024px memakai app bar + navigasi bawah; >= 1024px memakai sidebar 248px. Breakpoint sesuai `DESIGN_SYSTEM_Nuids.md`.
+- **Responsif:** < 1024px memakai app bar + navigasi bawah; >= 1024px memakai sidebar 248px. Titik henti: < 600px satu kolom, 600–1023px dua kolom, >= 1024px sidebar.

@@ -4,3 +4,9 @@ dist
 *.local
 .DS_Store
 tsconfig.tsbuildinfo
+
+# file lokal (tidak di GitHub)
+figcraft-preview/
+DESIGN_SYSTEM_Nuids.md
+Nuids-SD03-SD06.figcraft
+Template Tubes_PABW.pdf

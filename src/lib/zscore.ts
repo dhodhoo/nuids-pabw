@@ -1,5 +1,5 @@
 // Mesin perhitungan z-score (BB/U, TB/U, BB/TB) dan penentuan Growth Alert.
-// Ambang kategori mengikuti Permenkes No. 2/2020 (Tabel 3 DESIGN_SYSTEM_Nuids.md).
+// Ambang kategori mengikuti Permenkes No. 2/2020.
 // Pada sistem lengkap, perhitungan ini dilakukan backend; di prototipe ini dihitung di klien.
 
 import { refAt, referenceTable, REF_VERSION } from './reference'

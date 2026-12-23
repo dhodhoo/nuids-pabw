@@ -57,7 +57,7 @@ export function VisitStep3Page() {
     )
   }
 
-  // Nilai janggal dikonfirmasi sebelum disimpan (DESIGN_SYSTEM §1.4, §7)
+  // Nilai janggal dikonfirmasi dulu sebelum disimpan.
   const jump = last ? Math.abs(weight - last.weightKg) : 0
   const implausible =
     (last !== undefined && jump > 3) || (age < 12 && weight > 15) || (age < 24 && weight > 22) || weight > 60
