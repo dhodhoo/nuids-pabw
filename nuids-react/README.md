@@ -1,12 +1,7 @@
 # Nuids: frontend SD-05 dan SD-07
 
 ## Menjalankan (Node.js 20.19+ atau 22.12+)
-Saat mengembangkan: `cd client && npm install && npm run dev`, lalu buka http://localhost:5173
-
-Lewat NestJS:
-1. `cd client && npm install && npm run build`
-2. `cd ../server && npm install && npm start`
-3. Buka http://localhost:3000
+`npm install && npm run dev`, lalu buka http://localhost:5173
 
 ## Halaman
 | URL | Peran | Use case |
