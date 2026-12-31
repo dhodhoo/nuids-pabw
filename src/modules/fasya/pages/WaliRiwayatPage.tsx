@@ -55,7 +55,7 @@ export function WaliRiwayatPage() {
       userMeta="Orang Tua/Wali"
       back="/wali"
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         {loadingAnak ? (
           <Skeleton height={70} />
         ) : errorAnak ? (
@@ -68,7 +68,6 @@ export function WaliRiwayatPage() {
         ) : (
           <>
             <div>
-              <h1 className="h1">Riwayat perkembangan</h1>
               <p className="sub">{anak.nama} · {riwayat.length} kunjungan</p>
             </div>
             <div className="callout callout--info">
@@ -97,7 +96,7 @@ export function WaliRiwayatPage() {
                 <p className="sub">Riwayat akan muncul setelah Kader mencatat kunjungan pertama.</p>
               </div>
             ) : (
-              <div className="stack">
+              <div className="card-grid card-grid--2">
                 {riwayat.map((k) => (
                   <article key={k.id} className="card stack" style={{ gap: 10 }}>
                     <div className="row row--between" style={{ alignItems: 'flex-start', gap: 8 }}>

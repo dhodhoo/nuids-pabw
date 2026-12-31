@@ -22,7 +22,7 @@ export function AppBar({ title, back = false, right }: Props) {
           <ChevronLeft size={24} aria-hidden="true" />
         </button>
       ) : null}
-      <h1 className="appbar__title">{title}</h1>
+      <h1 className="appbar__title" title={title}>{title}</h1>
       {right}
     </header>
   )

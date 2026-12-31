@@ -7,6 +7,8 @@ export interface NavItem {
   icon: LucideIcon
   // true = hanya aktif persis pada path ini (mis. /wali tidak boleh aktif di /wali/grafik)
   end?: boolean
+  // true = tidak tampil di navigasi bawah HP (tetap tampil di sidebar desktop)
+  bottomHidden?: boolean
 }
 
 // Navigasi bawah/samping untuk halaman Kader Posyandu.
@@ -15,7 +17,7 @@ export const kaderNav: NavItem[] = [
   { to: '/kader/anak', label: 'Anak', icon: Users },
   { to: '/kader/wali', label: 'Wali', icon: UserRound },
   { to: '/kader/reminder', label: 'Reminder', icon: CalendarClock },
-  { to: '/kader/posyandu', label: 'Posyandu', icon: ShieldCheck },
+  { to: '/kader/posyandu', label: 'Posyandu', icon: ShieldCheck, bottomHidden: true },
   { to: '/kader/pengaturan', label: 'Pengaturan', icon: Settings },
 ]
 

@@ -343,7 +343,6 @@ export function ReviewQueuePage() {
       <div className="stack">
         <div className="row row--between" style={{ alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div>
-            <h1 className="h1">Tinjauan kasus</h1>
             <p className="sub">
               {antrean
                 ? `${antrean.ringkasan.total} kasus aktif · ${antrean.ringkasan.menungguTelaah} menunggu telaah · ${antrean.ringkasan.dalamTelaah} dalam telaah · ${antrean.ringkasan.siapDiputuskan ?? 0} siap diputuskan`

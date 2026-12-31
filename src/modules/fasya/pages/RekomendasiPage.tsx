@@ -193,7 +193,7 @@ export function RekomendasiPage() {
         <div className="card stack" style={{ alignItems: 'center', textAlign: 'center', padding: 40 }}>
           <span className="avatar" aria-hidden="true">{anak.inisial}</span>
           <div>
-            <h1 className="h2">Menyusun draf rekomendasi…</h1>
+            <h2 className="h2">Menyusun draf rekomendasi…</h2>
             <p className="sub">{anak.nama} · {anak.umur}</p>
           </div>
           <p className="sub" style={{ maxWidth: 420 }}>
@@ -211,10 +211,10 @@ export function RekomendasiPage() {
   if (galatSusun) {
     return (
       <AppLayout title="Rekomendasi Gizi" roleLabel="Kader Posyandu" nav={kaderNav} userName={user?.nama} back={`/kader/hasil/${childId}`}>
-        <div className="card stack" style={{ maxWidth: 520 }}>
+        <div className="card stack" style={{ maxWidth: 520, marginInline: 'auto' }}>
           <div className="row">
             <TriangleAlert size={24} aria-hidden="true" color="var(--danger-fg)" />
-            <h1 className="h2">Rekomendasi gagal disusun</h1>
+            <h2 className="h2">Rekomendasi gagal disusun</h2>
           </div>
           <p className="sub">{galatSusun}</p>
           <p className="sub">Draf tidak disimpan. Silakan coba lagi atau kembali ke hasil pertumbuhan.</p>
@@ -245,7 +245,7 @@ export function RekomendasiPage() {
           <div className="row" style={{ alignItems: 'flex-start', gap: 12 }}>
             <span className="avatar" aria-hidden="true">{anak.inisial}</span>
             <div className="grow">
-              <h1 className="h2">{anak.nama}</h1>
+              <h2 className="h2">{anak.nama}</h2>
               <p className="sub">{anak.umur} · {anak.jenisKelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</p>
             </div>
             {rekomendasi ? (

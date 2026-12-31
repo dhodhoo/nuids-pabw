@@ -54,6 +54,10 @@ export function AppLayout({
     return () => window.removeEventListener('nuids:tema', temaBerubah)
   }, [])
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
   function toggleTheme() {
     const next = !dark
     setDark(next)
@@ -112,20 +116,24 @@ export function AppLayout({
               {notifTo && !location.pathname.endsWith('/notifikasi') ? <NotificationBell to={notifTo} /> : null}
               <button
                 type="button"
-                className="iconbtn"
+                className="iconbtn appbar__desktop-only"
                 aria-label={dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
                 onClick={toggleTheme}
               >
                 {dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
               </button>
-              <button type="button" className="iconbtn" aria-label="Keluar" onClick={handleLogout}>
+              <button type="button" className="iconbtn appbar__desktop-only" aria-label="Keluar" onClick={handleLogout}>
                 <LogOut size={20} aria-hidden="true" />
               </button>
             </>
           }
         />
         <main className={`page ${action ? 'page--with-cta' : 'page--with-nav'}`}>{children}</main>
-        {action ? <div className="actionbar">{action}</div> : <BottomNav items={nav} />}
+        {action ? (
+          <div className="actionbar">{action}</div>
+        ) : (
+          <BottomNav items={nav.filter((n) => !n.bottomHidden)} />
+        )}
       </div>
     </div>
   )

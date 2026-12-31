@@ -87,7 +87,7 @@ export function KonsulenAnakDetailPage() {
           <div className="row" style={{ alignItems: 'flex-start', gap: 12 }}>
             <span className="avatar" aria-hidden="true">{anak.inisial}</span>
             <div className="grow">
-              <h1 className="h2">{anak.nama}</h1>
+              <h2 className="h2">{anak.nama}</h2>
               <p className="sub">{anak.umur} · {anak.jenisKelamin === 'L' ? 'Laki-laki' : 'Perempuan'} · {anak.posyandu}</p>
             </div>
             {terbaru ? (

@@ -84,7 +84,7 @@ export function EscalationStatusPage() {
         userName={user?.nama ?? 'Kader'}
         back="/kader/antrean"
       >
-        <div className="stack">
+        <div className="stack column-narrow">
           <div className="skeleton" style={{ height: 96 }} />
           <div className="skeleton" style={{ height: 240 }} />
         </div>
@@ -134,7 +134,7 @@ export function EscalationStatusPage() {
         </Button>
       }
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         {baru ? (
           <div className="callout callout--info" role="status">
             <span className="callout__icon" aria-hidden="true">
@@ -151,7 +151,7 @@ export function EscalationStatusPage() {
           <div className="row row--between" style={{ alignItems: 'flex-start', gap: 8 }}>
             <div>
               <p className="sub">Kode kasus</p>
-              <h1 className="h2">{kasus.kode}</h1>
+              <h2 className="h2">{kasus.kode}</h2>
             </div>
             <StatusBadge
               label={kasus.statusLabel}

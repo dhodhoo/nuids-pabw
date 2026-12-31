@@ -202,7 +202,7 @@ export function DetailAnakPage() {
           <div className="row" style={{ alignItems: 'flex-start', gap: 12 }}>
             <span className="avatar" aria-hidden="true">{data.inisial}</span>
             <div className="grow">
-              <h1 className="h2">{data.nama}</h1>
+              <h2 className="h2">{data.nama}</h2>
               <p className="sub">
                 {data.umur} · {data.jenisKelamin === 'L' ? 'Laki-laki' : 'Perempuan'} · Ibu {data.namaIbu ?? '-'}
               </p>

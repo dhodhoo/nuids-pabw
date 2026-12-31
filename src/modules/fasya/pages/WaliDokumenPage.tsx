@@ -70,7 +70,7 @@ export function WaliDokumenPage() {
       userMeta="Orang Tua/Wali"
       back={`/wali/saran?anak=${anak?.id ?? ''}`}
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         {loading ? (
           <Skeleton height={280} />
         ) : error || !data ? (
@@ -80,14 +80,14 @@ export function WaliDokumenPage() {
           </div>
         ) : !keputusan ? (
           <div className="card stack">
-            <h1 className="h2">Dokumen rujukan belum tersedia</h1>
+            <h2 className="h2">Dokumen rujukan belum tersedia</h2>
             <p className="sub">Konsulen belum menetapkan keputusan untuk kasus {data.kasus.kode}.</p>
           </div>
         ) : (
           <>
             <section className="card stack no-print">
               <div className="row row--between">
-                <h1 className="h2">Keputusan Konsulen</h1>
+                <h2 className="h2">Keputusan Konsulen</h2>
                 <StatusBadge
                   label={keputusan.jenis === 'rujuk_dsa' ? 'Rujuk DSA' : 'Tangani di Posyandu'}
                   status={keputusan.jenis === 'rujuk_dsa' ? 'danger' : 'info'}

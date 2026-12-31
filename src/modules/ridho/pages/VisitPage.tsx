@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppLayout, Button, Field, StatusBadge, Stepper } from '../../../components';
+import { useDialogA11y } from '../../../components/useDialogA11y';
 import { useAuth } from '../../../core/auth';
 import { kaderNav } from '../../../core/navigation';
 import type { AnakDetail, NilaiJanggal } from '../../../core/types';
@@ -82,6 +83,9 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
   const [menyimpan, setMenyimpan] = useState(false);
   const [nilaiJanggal, setNilaiJanggal] = useState<NilaiJanggal[]>([]);
   const [dialogKonfirmasi, setDialogKonfirmasi] = useState(false);
+  const refKonfirmasi = useDialogA11y(dialogKonfirmasi, () => {
+    if (!menyimpan) setDialogKonfirmasi(false);
+  });
 
   useEffect(() => {
     let aktif = true;
@@ -204,7 +208,7 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
         userName={user?.nama ?? 'Kader'}
         back="/kader/antrean"
       >
-        <div className="stack">
+        <div className="stack column-narrow">
           <div className="skeleton" style={{ height: 48 }} />
           <div className="skeleton" style={{ height: 260 }} />
         </div>
@@ -265,7 +269,7 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
         )
       }
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         <Stepper steps={['Pengukuran', 'Kondisi & catatan', 'Tinjau & simpan']} current={step} />
 
         <div className="card">
@@ -520,7 +524,7 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
       {dialogKonfirmasi ? (
         <>
           <div className="scrim" onClick={() => setDialogKonfirmasi(false)} />
-          <div className="dialog stack" role="dialog" aria-modal="true" aria-labelledby="judul-konfirmasi">
+          <div className="dialog stack" ref={refKonfirmasi} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="judul-konfirmasi">
             <h2 className="h2" id="judul-konfirmasi">
               Nilai ukur perlu dikonfirmasi
             </h2>

@@ -64,7 +64,6 @@ export function LaporanPage() {
       <div className="stack">
         <div className="row row--between" style={{ flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
           <div>
-            <h1 className="h1">Laporan Posyandu</h1>
             <p className="sub">
               Periode {data ? formatBulan(data.periode) : '-'} · {data?.posyandu?.nama ?? user?.namaPosyandu ?? 'Posyandu'}
               {data?.posyandu?.kota ? ` · ${data.posyandu.kota}` : ''}

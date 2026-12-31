@@ -106,7 +106,6 @@ export function DaftarAnakPage() {
       <div className="stack">
         <div className="row row--between">
           <div>
-            <h1 className="h1">Daftar anak</h1>
             <p className="sub">{user?.namaPosyandu ?? 'Posyandu'} · {items.length} anak</p>
           </div>
           <div className="row" style={{ gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
@@ -165,33 +164,32 @@ export function DaftarAnakPage() {
           <div className="stack">
             {menungguConsent.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Menunggu consent ({menungguConsent.length})
-                </h2>
-                {menungguConsent.map((a) => kartuAnak(a, 'consent'))}
+                <h2 className="group-title">Menunggu consent ({menungguConsent.length})</h2>
+                <div className="card-grid">
+                  {menungguConsent.map((a) => kartuAnak(a, 'consent'))}
+                </div>
               </section>
             ) : null}
             {menungguProfil.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Menunggu profil ({menungguProfil.length})
-                </h2>
-                {menungguProfil.map((a) => kartuAnak(a, 'profil'))}
+                <h2 className="group-title">Menunggu profil ({menungguProfil.length})</h2>
+                <div className="card-grid">
+                  {menungguProfil.map((a) => kartuAnak(a, 'profil'))}
+                </div>
               </section>
             ) : null}
             {aktif.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Aktif ({aktif.length})
-                </h2>
-                {aktif.map((a) => kartuAnak(a, 'aktif'))}
+                <h2 className="group-title">Aktif ({aktif.length})</h2>
+                <div className="card-grid">
+                  {aktif.map((a) => kartuAnak(a, 'aktif'))}
+                </div>
               </section>
             ) : null}
             {ditangguhkan.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Ditangguhkan ({ditangguhkan.length})
-                </h2>
+                <h2 className="group-title">Ditangguhkan ({ditangguhkan.length})</h2>
+                <div className="card-grid">
                 {ditangguhkan.map((a) => (
                   <button
                     key={a.id}
@@ -212,6 +210,7 @@ export function DaftarAnakPage() {
                     </div>
                   </button>
                 ))}
+                </div>
               </section>
             ) : null}
           </div>

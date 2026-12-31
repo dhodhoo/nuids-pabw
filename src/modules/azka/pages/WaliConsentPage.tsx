@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
 import { AppLayout, Button, ConfirmDialog, Skeleton, StatusBadge, Toast } from '../../../components';
+import { useDialogA11y } from '../../../components/useDialogA11y';
 import { useAuth } from '../../../core/auth';
 import { ApiError } from '../../../core/api';
 import { anakApi, waliApi } from '../../../core/endpoints';
@@ -43,6 +44,9 @@ export function WaliConsentPage() {
   const [dialogHapus, setDialogHapus] = useState(false);
   const [alasanHapus, setAlasanHapus] = useState('');
   const [galat, setGalat] = useState('');
+  const refHapus = useDialogA11y(dialogHapus, () => {
+    if (proses !== 'ajukan_hapus') setDialogHapus(false);
+  });
 
   const idAnak = idAnakParam ?? anakList[0]?.id ?? '';
 
@@ -156,9 +160,8 @@ export function WaliConsentPage() {
       userMeta="Orang Tua/Wali"
       back="/wali"
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         <div>
-          <h1 className="h1">Consent &amp; hak data</h1>
           <p className="sub">
             Lihat rincian persetujuan apa saja yang Anda berikan atas pengolahan data anak di Posyandu.
           </p>
@@ -471,7 +474,7 @@ export function WaliConsentPage() {
       {dialogHapus ? (
         <>
           <div className="scrim" onClick={() => !proses && setDialogHapus(false)} />
-          <div className="dialog" role="dialog" aria-modal="true" aria-label="Ajukan hapus data">
+          <div className="dialog" ref={refHapus} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Ajukan hapus data">
             <h2 className="h2">Ajukan hapus data?</h2>
             <p className="sub" style={{ marginTop: 8 }}>
               Kader akan memproses penghapusan permanen data anak dan seluruh riwayatnya. Permintaan dapat

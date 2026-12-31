@@ -164,7 +164,6 @@ export function DaftarWaliPage() {
       <div className="stack">
         <div className="row row--between">
           <div>
-            <h1 className="h1">Akun wali</h1>
             <p className="sub">
               {user?.namaPosyandu ?? 'Posyandu'} · {items.length} akun wali
             </p>
@@ -223,18 +222,18 @@ export function DaftarWaliPage() {
           <div className="stack">
             {menunggu.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Menunggu aktivasi ({menunggu.length})
-                </h2>
-                {menunggu.map(kartuWali)}
+                <h2 className="group-title">Menunggu aktivasi ({menunggu.length})</h2>
+                <div className="card-grid card-grid--2">
+                  {menunggu.map(kartuWali)}
+                </div>
               </section>
             ) : null}
             {aktif.length > 0 ? (
               <section className="stack" style={{ gap: 10 }}>
-                <h2 className="h3" style={{ color: 'var(--text-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Aktif ({aktif.length})
-                </h2>
-                {aktif.map(kartuWali)}
+                <h2 className="group-title">Aktif ({aktif.length})</h2>
+                <div className="card-grid card-grid--2">
+                  {aktif.map(kartuWali)}
+                </div>
               </section>
             ) : null}
           </div>

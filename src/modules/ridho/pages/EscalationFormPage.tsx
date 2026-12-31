@@ -94,7 +94,7 @@ export function EscalationFormPage() {
         userName={user?.nama ?? 'Kader'}
         back="/kader/antrean"
       >
-        <div className="stack">
+        <div className="stack column-narrow">
           <div className="skeleton" style={{ height: 96 }} />
           <div className="skeleton" style={{ height: 280 }} />
         </div>
@@ -137,7 +137,7 @@ export function EscalationFormPage() {
         userName={user?.nama ?? 'Kader'}
         back={`/kader/hasil/${anak.id}`}
       >
-        <div className="stack">
+        <div className="stack column-narrow">
           <div className="card">
             <div className="row" style={{ alignItems: 'flex-start' }}>
               <span className="avatar" aria-hidden="true">
@@ -202,7 +202,7 @@ export function EscalationFormPage() {
         userName={user?.nama ?? 'Kader'}
         back={`/kader/hasil/${anak.id}`}
       >
-        <div className="stack">
+        <div className="stack column-narrow">
           <div className="card">
             <div className="row" style={{ alignItems: 'flex-start' }}>
               <span className="avatar" aria-hidden="true">
@@ -255,7 +255,7 @@ export function EscalationFormPage() {
         </>
       }
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         <div className="card">
           <div className="row" style={{ alignItems: 'flex-start' }}>
             <span className="avatar" aria-hidden="true">

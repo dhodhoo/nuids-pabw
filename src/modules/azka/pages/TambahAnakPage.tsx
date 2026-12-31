@@ -93,18 +93,19 @@ export function TambahAnakPage() {
     const waliAktif = hasil.wali.statusAktivasi === 'aktif';
     return (
       <AppLayout
-        title="Anak terdaftar"
+        title="Tambah anak"
         roleLabel="Kader Posyandu"
         nav={kaderNav}
         userName={user?.nama ?? 'Kader'}
         userMeta={user?.namaPosyandu ? `Kader · ${user.namaPosyandu}` : 'Kader'}
         back="/kader/anak"
       >
-        <div className="card stack" style={{ maxWidth: 560 }}>
+        <div className="form-column">
+        <div className="card stack">
           <div className="row">
             <CheckCircle2 size={26} aria-hidden="true" color="var(--ok-fg)" />
             <div>
-              <h1 className="h2">Data anak terdaftar</h1>
+              <h2 className="h2">Data anak terdaftar</h2>
               <p className="sub">
                 {hasil.anak.nama} · {hasil.anak.umur}
               </p>
@@ -141,6 +142,7 @@ export function TambahAnakPage() {
             </Button>
           </div>
         </div>
+        </div>
       </AppLayout>
     );
   }
@@ -154,9 +156,8 @@ export function TambahAnakPage() {
       userMeta={user?.namaPosyandu ? `Kader · ${user.namaPosyandu}` : 'Kader'}
       back="/kader/anak"
     >
-      <form className="stack" onSubmit={handleSubmit} noValidate style={{ maxWidth: 640 }}>
+      <form className="form-column" onSubmit={handleSubmit} noValidate>
         <div>
-          <h1 className="h1">Tambah anak</h1>
           <p className="sub">Daftarkan anak baru di {user?.namaPosyandu ?? 'Posyandu'} dan kirim permintaan consent ke wali.</p>
         </div>
 
@@ -244,7 +245,6 @@ export function TambahAnakPage() {
                   id="wali-pilih"
                   value={idWali}
                   onChange={(e) => setIdWali(e.target.value)}
-                  style={{ width: '100%', border: 0, background: 'transparent', padding: '12px 14px', font: 'inherit' }}
                 >
                   <option value="">— Pilih akun wali —</option>
                   {waliList.map((w) => (

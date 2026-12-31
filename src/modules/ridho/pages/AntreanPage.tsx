@@ -169,7 +169,7 @@ export function AntreanPage() {
         <div className="row row--between" style={{ alignItems: 'flex-end' }}>
           <div>
             <p className="sub">{data?.posyandu?.nama ?? 'Posyandu'}</p>
-            <h1 className="h1">{formatTanggalPanjang(data?.tanggal ?? new Date().toISOString())}</h1>
+            <p className="h1">{formatTanggalPanjang(data?.tanggal ?? new Date().toISOString())}</p>
           </div>
           <Button variant="secondary" size="sm" onClick={() => muat(query, filter)} loading={loading} loadingLabel="Memuat…">
             Muat ulang
@@ -177,26 +177,26 @@ export function AntreanPage() {
         </div>
 
         {ringkasan ? (
-          <div className={styles.stats} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{ringkasan.totalAnak}</span>
-              <span className={styles.statLabel}>Anak terdaftar</span>
+          <div className="stats stats--auto">
+            <div className="stat">
+              <span className="stat__value">{ringkasan.totalAnak}</span>
+              <span className="stat__label">Anak terdaftar</span>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{ringkasan.sudahDiukurHariIni}</span>
-              <span className={styles.statLabel}>Sudah diukur hari ini</span>
+            <div className="stat">
+              <span className="stat__value">{ringkasan.sudahDiukurHariIni}</span>
+              <span className="stat__label">Sudah diukur hari ini</span>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{ringkasan.belumDiukurHariIni}</span>
-              <span className={styles.statLabel}>Belum diukur hari ini</span>
+            <div className="stat">
+              <span className="stat__value">{ringkasan.belumDiukurHariIni}</span>
+              <span className="stat__label">Belum diukur hari ini</span>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{ringkasan.belumDieskalasi}</span>
-              <span className={styles.statLabel}>Belum dieskalasi</span>
+            <div className="stat">
+              <span className="stat__value">{ringkasan.belumDieskalasi}</span>
+              <span className="stat__label">Belum dieskalasi</span>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{ringkasan.menungguConsent}</span>
-              <span className={styles.statLabel}>Menunggu consent</span>
+            <div className="stat">
+              <span className="stat__value">{ringkasan.menungguConsent}</span>
+              <span className="stat__label">Menunggu consent</span>
             </div>
           </div>
         ) : null}
@@ -287,14 +287,14 @@ export function AntreanPage() {
           <div className="stack">
             {belumDiukur.length > 0 ? (
               <>
-                <h2 className={styles.groupTitle}>Belum diukur ({belumDiukur.length})</h2>
-                <div className={styles.list}>{belumDiukur.map(kartu)}</div>
+                <h2 className="group-title">Belum diukur ({belumDiukur.length})</h2>
+                <div className="card-grid card-grid--2">{belumDiukur.map(kartu)}</div>
               </>
             ) : null}
             {sudahDiukur.length > 0 ? (
               <>
-                <h2 className={styles.groupTitle}>Sudah diukur hari ini ({sudahDiukur.length})</h2>
-                <div className={styles.list}>{sudahDiukur.map(kartu)}</div>
+                <h2 className="group-title">Sudah diukur hari ini ({sudahDiukur.length})</h2>
+                <div className="card-grid card-grid--2">{sudahDiukur.map(kartu)}</div>
               </>
             ) : null}
           </div>

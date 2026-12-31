@@ -65,8 +65,8 @@ export function TerimaAjakanPage() {
       userMeta={user?.namaPosyandu ? `Kader · ${user.namaPosyandu}` : 'Kader'}
       back="/kader/posyandu"
     >
-      <div className="stack" style={{ maxWidth: 600 }}>
-        <h1 className="h1">Ajakan menjadi Kader</h1>
+      <div className="form-column">
+        <h2 className="h2">Ajakan menjadi Kader</h2>
         {memuat ? <Skeleton height={180} /> : null}
         {!memuat && galat ? (
           <div className="callout callout--danger" role="alert">

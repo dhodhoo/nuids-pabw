@@ -19,6 +19,7 @@
   --dur-press:120ms; --dur-toggle:200ms; --dur-sheet:300ms;
   --z-bar:10; --z-dropdown:20; --z-scrim:30; --z-dialog:40; --z-toast:50;
   --chart-median:#17603A; --chart-sd2:#A86800; --chart-sd3:#9B1C1C; --chart-child:#1D4ED8;
+  color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg:#0E1524; --surface:#161F32; --surface-alt:#1F2A40;
@@ -33,4 +34,6 @@
   --over-fg:#D7B5F5; --over-bg:#2D1A40; --over-line:#654087;
   --info-fg:#A9C8FF; --info-bg:#14264A; --info-line:#355A99;
   --focus:#FBBF24;
+  --chart-median:#8FE0B0; --chart-sd2:#FFD57A; --chart-sd3:#FFADAD; --chart-child:#93C5FD;
+  color-scheme: dark;
 }

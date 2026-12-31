@@ -95,7 +95,6 @@ export function PanelPosyanduKonsulenPage() {
     >
       <div className="stack">
         <div>
-          <h1 className="h1">Tautan Posyandu</h1>
           <p className="sub">
             Ajukan tautan dengan kode Posyandu yang diberikan Kader. Kader Posyandu akan meninjau data
             SIP/STR Anda lalu menyetujui atau menolak permintaan.

@@ -60,18 +60,19 @@ export function TambahWaliPage() {
   if (hasil) {
     return (
       <AppLayout
-        title="Akun wali terdaftar"
+        title="Tambah akun wali"
         roleLabel="Kader Posyandu"
         nav={kaderNav}
         userName={user?.nama ?? 'Kader'}
         userMeta={user?.namaPosyandu ? `Kader · ${user.namaPosyandu}` : 'Kader'}
         back="/kader/wali"
       >
-        <div className="card stack" style={{ maxWidth: 560 }}>
+        <div className="form-column">
+        <div className="card stack">
           <div className="row">
             <CheckCircle2 size={26} aria-hidden="true" color="var(--ok-fg)" />
             <div>
-              <h1 className="h2">Akun wali terdaftar</h1>
+              <h2 className="h2">Akun wali terdaftar</h2>
               <p className="sub">
                 {hasil.nama} · {hasil.email}
               </p>
@@ -113,6 +114,7 @@ export function TambahWaliPage() {
             </Button>
           </div>
         </div>
+        </div>
       </AppLayout>
     );
   }
@@ -126,9 +128,8 @@ export function TambahWaliPage() {
       userMeta={user?.namaPosyandu ? `Kader · ${user.namaPosyandu}` : 'Kader'}
       back="/kader/wali"
     >
-      <form className="stack" onSubmit={handleSubmit} noValidate style={{ maxWidth: 640 }}>
+      <form className="form-column" onSubmit={handleSubmit} noValidate>
         <div>
-          <h1 className="h1">Tambah akun wali</h1>
           <p className="sub">
             Buat akun wali di {user?.namaPosyandu ?? 'Posyandu'} dan kirim undangan aktivasi. Data anak
             ditautkan setelah akun wali terdaftar.

@@ -117,7 +117,6 @@ export function PanelPosyanduPage() {
     >
       <div className="stack">
         <div>
-          <h1 className="h1">Posyandu &amp; verifikasi</h1>
           <p className="sub">Kelola verifikasi Kader, tautan Konsulen, dan profil Posyandu Anda.</p>
         </div>
 

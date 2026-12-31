@@ -71,7 +71,6 @@ export function KonsulenAnakPage() {
     >
       <div className="stack">
         <div>
-          <h1 className="h1">Anak di Posyandu binaan</h1>
           <p className="sub">
             {data?.posyandu?.nama ?? user?.namaPosyandu ?? 'Posyandu'} · {data?.total ?? 0} anak terdaftar ·{' '}
             {items.length} ditampilkan
@@ -103,7 +102,6 @@ export function KonsulenAnakPage() {
                   id="konsulen-alert"
                   value={alert}
                   onChange={(e) => ubahParam({ alert: e.target.value, page: 1 })}
-                  style={{ width: '100%', border: 0, background: 'transparent', padding: '12px 14px', font: 'inherit' }}
                 >
                   <option value="">Semua alert</option>
                   <option value="aman">Aman</option>

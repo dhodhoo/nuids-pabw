@@ -5,7 +5,7 @@ import type { NavItem } from '../core/navigation'
 export function BottomNav({ items }: { items: NavItem[] }) {
   return (
     <nav
-      className={`bottomnav${items.length > 5 ? ' bottomnav--compact' : ''}`}
+      className="bottomnav"
       style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}
       aria-label="Navigasi utama"
     >

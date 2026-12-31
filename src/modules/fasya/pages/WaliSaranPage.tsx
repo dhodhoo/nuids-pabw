@@ -60,7 +60,7 @@ export function WaliSaranPage() {
       userMeta="Orang Tua/Wali"
       back={false}
     >
-      <div className="stack">
+      <div className="stack column-narrow">
         {anakList.length > 1 ? (
           <div className="chips" role="group" aria-label="Pilih anak">
             {anakList.map((a) => (
@@ -83,7 +83,6 @@ export function WaliSaranPage() {
         ) : (
           <>
             <div>
-              <h1 className="h1">Saran gizi</h1>
               <p className="sub">{anak.nama} · {anak.umur}</p>
             </div>
 

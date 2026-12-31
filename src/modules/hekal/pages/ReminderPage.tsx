@@ -82,7 +82,6 @@ export function ReminderPage() {
     >
       <div className="stack">
         <div>
-          <h1 className="h1">Reminder kunjungan</h1>
           <p className="sub">Jadwal Posyandu bulan berikutnya · {data?.posyandu?.nama ?? user?.namaPosyandu ?? 'Posyandu'}</p>
         </div>
 

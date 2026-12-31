@@ -309,9 +309,8 @@ export function SettingsPage({ peran = 'kader' }: Props) {
       userMeta={userMeta}
       back={false}
     >
-      <div className="stack" style={{ maxWidth: 860 }}>
+      <div className="stack column-narrow">
         <div>
-          <h1 className="h1">Pengaturan</h1>
           <p className="sub">Kelola profil akun, tampilan, dan sinkronisasi data.</p>
         </div>
 
@@ -522,7 +521,7 @@ export function SettingsPage({ peran = 'kader' }: Props) {
         <section className="card stack">
           <div className="row row--between">
             <div className="row">
-              {online ? <Wifi size={20} aria-hidden="true" color="var(--success-fg)" /> : <WifiOff size={20} aria-hidden="true" color="var(--danger-fg)" />}
+              {online ? <Wifi size={20} aria-hidden="true" color="var(--ok-fg)" /> : <WifiOff size={20} aria-hidden="true" color="var(--danger-fg)" />}
               <h2 className="h3">Sinkronisasi &amp; koneksi</h2>
             </div>
             <StatusBadge label={online ? 'Online' : 'Offline'} status={online ? 'ok' : 'danger'} size="sm" />

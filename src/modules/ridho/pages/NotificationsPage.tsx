@@ -79,7 +79,6 @@ export function NotificationsPage({ peran }: { peran: 'kader' | 'konsulen' | 'or
       <div className="stack">
         <div className="row row--between">
           <div>
-            <h1 className="h1">Notifikasi</h1>
             <p className="sub">{belumDibaca} belum dibaca</p>
           </div>
           <Button
