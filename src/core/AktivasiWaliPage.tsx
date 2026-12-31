@@ -59,7 +59,9 @@ export function AktivasiWaliPage() {
       sessionStorage.setItem('nuids_token', res.accessToken);
       sessionStorage.setItem('nuids_user', JSON.stringify(res.user));
       setSukses(true);
-      window.location.assign(`/wali/consent?anak=${encodeURIComponent(res.idAnak)}`);
+      window.location.assign(
+        res.idAnak ? `/wali/consent?anak=${encodeURIComponent(res.idAnak)}` : '/wali',
+      );
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Aktivasi gagal. Coba lagi.');
     } finally {
@@ -80,7 +82,8 @@ export function AktivasiWaliPage() {
         <div className="authpage__form" style={{ maxWidth: 520 }}>
           <h1 className="h1">Aktivasi akun wali</h1>
           <p className="sub">
-            Atur kata sandi Anda. Setelah aktif, Anda diminta menyetujui pengolahan data anak.
+            Atur kata sandi Anda. Setelah aktif, Anda dapat menyetujui pengolahan data anak yang
+            ditautkan oleh Kader Posyandu.
           </p>
 
           {memuat ? <Skeleton height={180} /> : null}
@@ -105,15 +108,26 @@ export function AktivasiWaliPage() {
               {sukses ? (
                 <div className="callout callout--info">
                   <span className="callout__icon" aria-hidden="true"><CheckCircle2 size={14} /></span>
-                  <span>Akun aktif. Mengalihkan ke halaman persetujuan data…</span>
+                  <span>
+                    Akun aktif.{' '}
+                    {info.namaAnak
+                      ? 'Mengalihkan ke halaman persetujuan data…'
+                      : 'Mengalihkan ke beranda wali…'}
+                  </span>
                 </div>
               ) : null}
               <div className="stack" style={{ gap: 4 }}>
-                <p className="h3">{info.namaAnak}</p>
+                <p className="h3">{info.namaAnak ?? 'Akun wali'}</p>
                 <p className="sub">{info.namaPosyandu}</p>
                 <p className="sub">
                   Wali: {info.nama} · {info.email} · nama pengguna <code>{info.username}</code>
                 </p>
+                {!info.namaAnak ? (
+                  <p className="sub">
+                    Belum ada anak yang ditautkan. Kader Posyandu dapat menautkan data anak setelah akun
+                    ini aktif.
+                  </p>
+                ) : null}
               </div>
               {error ? (
                 <div className="callout callout--danger" role="alert">
@@ -128,7 +142,8 @@ export function AktivasiWaliPage() {
                 <input id="aktivasi-ulang" type="password" autoComplete="new-password" value={ulang} onChange={(e) => setUlang(e.target.value)} />
               </Field>
               <Button type="submit" block loading={loading} loadingLabel="Mengaktifkan…">
-                <KeyRound size={16} aria-hidden="true" /> Aktifkan akun &amp; lanjut consent
+                <KeyRound size={16} aria-hidden="true" />{' '}
+                {info.namaAnak ? 'Aktifkan akun & lanjut consent' : 'Aktifkan akun'}
               </Button>
               <Link className="btn btn--secondary btn--block" to="/login">
                 Kembali ke masuk

@@ -1,16 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
-import { AppLayout, Button, Field, StatusBadge } from '../../../components';
+import { AppLayout, Button, Field, Skeleton, StatusBadge } from '../../../components';
 import { useAuth } from '../../../core/auth';
 import { ApiError } from '../../../core/api';
-import { anakApi } from '../../../core/endpoints';
+import { anakApi, kaderWaliApi } from '../../../core/endpoints';
 import { kaderNav } from '../../../core/navigation';
 import { hariIniIso } from '../../../core/format';
-import type { TambahAnakResult } from '../../../core/types';
+import type { TambahAnakResult, WaliAkunRingkas } from '../../../core/types';
 
-// SD-02 / UC-02 — Kader menambah anak + akun wali + permintaan consent.
+// SD-02 / UC-02 — Kader menambah anak dan menautkan akun wali yang sudah terdaftar.
 export function TambahAnakPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -19,16 +19,36 @@ export function TambahAnakPage() {
   const [tanggalLahir, setTanggalLahir] = useState('');
   const [jenisKelamin, setJenisKelamin] = useState<'L' | 'P'>('L');
   const [namaIbu, setNamaIbu] = useState('');
-  const [modeWali, setModeWali] = useState<'baru' | 'ada'>('baru');
-  const [waliNama, setWaliNama] = useState('');
-  const [waliUsername, setWaliUsername] = useState('');
-  const [waliEmail, setWaliEmail] = useState('');
-  const [waliKontak, setWaliKontak] = useState('');
+  const [waliList, setWaliList] = useState<WaliAkunRingkas[]>([]);
+  const [loadingWali, setLoadingWali] = useState(true);
+  const [galatWali, setGalatWali] = useState('');
+  const [idWali, setIdWali] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [hasil, setHasil] = useState<TambahAnakResult | null>(null);
 
   const hariIni = hariIniIso();
+  const waliTerpilih = waliList.find((w) => w.id === idWali) ?? null;
+
+  useEffect(() => {
+    let aktif = true;
+    setLoadingWali(true);
+    setGalatWali('');
+    kaderWaliApi
+      .daftar()
+      .then((res) => {
+        if (aktif) setWaliList(res.data);
+      })
+      .catch((err) => {
+        if (aktif) setGalatWali(err instanceof Error ? err.message : 'Gagal memuat akun wali.');
+      })
+      .finally(() => {
+        if (aktif) setLoadingWali(false);
+      });
+    return () => {
+      aktif = false;
+    };
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -46,23 +66,9 @@ export function TambahAnakPage() {
       setError('Tanggal lahir wajib diisi dan tidak boleh melewati hari ini.');
       return;
     }
-    if (!waliEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(waliEmail.trim())) {
-      setError('Email wali wajib diisi dengan format valid.');
+    if (!idWali) {
+      setError('Pilih akun wali terlebih dahulu. Buat akun wali bila belum ada.');
       return;
-    }
-    if (modeWali === 'baru') {
-      if (waliNama.trim().length < 2) {
-        setError('Nama wali wajib diisi untuk akun wali baru.');
-        return;
-      }
-      if (!/^[a-zA-Z0-9._-]{3,30}$/.test(waliUsername.trim())) {
-        setError('Nama pengguna wali 3–30 karakter (huruf, angka, titik, garis bawah, tanda hubung).');
-        return;
-      }
-      if (!/^[+0-9][0-9\s-]{7,19}$/.test(waliKontak.trim())) {
-        setError('Nomor HP wali wajib diisi dengan format valid (mis. 08xxxxxxxxxx).');
-        return;
-      }
     }
     setError('');
     setLoading(true);
@@ -73,13 +79,7 @@ export function TambahAnakPage() {
         tanggalLahir,
         jenisKelamin,
         namaIbu: namaIbu.trim() || undefined,
-        wali: {
-          mode: modeWali,
-          nama: modeWali === 'baru' ? waliNama.trim() : undefined,
-          username: modeWali === 'baru' ? waliUsername.trim().toLowerCase() : undefined,
-          email: waliEmail.trim(),
-          kontak: modeWali === 'baru' ? waliKontak.trim() : undefined,
-        },
+        wali: { idWali },
       });
       setHasil(res);
     } catch (err) {
@@ -90,6 +90,7 @@ export function TambahAnakPage() {
   }
 
   if (hasil) {
+    const waliAktif = hasil.wali.statusAktivasi === 'aktif';
     return (
       <AppLayout
         title="Anak terdaftar"
@@ -115,28 +116,21 @@ export function TambahAnakPage() {
           <div className="callout callout--info">
             <span className="callout__icon" aria-hidden="true">i</span>
             <span>
-              {hasil.wali.dibuatBaru
-                ? <>Undangan aktivasi dikirim ke email wali <strong>{hasil.wali.email}</strong>. Wali menyetel kata sandi dan menyetujui pengolahan data melalui tautan tersebut. Data lengkap anak terkunci sampai consent aktif.</>
-                : <>Wali <strong>{hasil.wali.nama}</strong> ({hasil.wali.email}) sudah memiliki akun aktif dan menerima notifikasi permintaan persetujuan. Data lengkap anak terkunci sampai wali memberikan consent.</>}
+              {waliAktif
+                ? <>Wali <strong>{hasil.wali.nama}</strong> ({hasil.wali.email}) sudah memiliki akun aktif dan menerima notifikasi permintaan persetujuan. Data lengkap anak terkunci sampai wali memberikan consent.</>
+                : <>Anak ditautkan ke akun wali <strong>{hasil.wali.nama}</strong> ({hasil.wali.email}). Akun wali masih berstatus <strong>Menunggu aktivasi</strong>; permintaan consent akan tampil setelah wali mengaktifkan akun dan masuk.</>}
             </span>
           </div>
-          {hasil.wali.dibuatBaru ? (
+          {!waliAktif ? (
             <div className="callout callout--warn">
               <span className="callout__icon" aria-hidden="true">!</span>
               <span>
-                Akun wali: <strong>{hasil.wali.username}</strong> · {hasil.wali.email} · status{' '}
-                <strong>Menunggu aktivasi</strong>.{' '}
-                {hasil.wali.undangan?.tautanDemo ? (
-                  <>
-                    Email masih mock —{' '}
-                    <a className="link" href={hasil.wali.undangan.tautanDemo} target="_blank" rel="noreferrer">
-                      buka tautan aktivasi
-                    </a>
-                    .
-                  </>
-                ) : (
-                  'Wali membuka tautan aktivasi di email untuk menyetel kata sandi.'
-                )}
+                Undangan aktivasi sudah dikirim saat akun wali dibuat. Bila undangan kedaluwarsa, kirim ulang
+                dari halaman{' '}
+                <Link className="link" to="/kader/wali">
+                  Akun wali
+                </Link>
+                .
               </span>
             </div>
           ) : null}
@@ -212,61 +206,80 @@ export function TambahAnakPage() {
         </section>
 
         <section className="card stack">
-          <h2 className="h3">Akun wali</h2>
-          <div className="segment" role="group" aria-label="Pilihan akun wali">
-            <button
-              type="button"
-              className="segment__item"
-              aria-pressed={modeWali === 'baru'}
-              onClick={() => setModeWali('baru')}
-            >
-              Buat akun wali baru
-            </button>
-            <button
-              type="button"
-              className="segment__item"
-              aria-pressed={modeWali === 'ada'}
-              onClick={() => setModeWali('ada')}
-            >
-              Wali sudah punya akun
-            </button>
+          <div className="row row--between">
+            <h2 className="h3">Akun wali</h2>
+            <Link className="link body-sm" to="/kader/wali/tambah">
+              + Tambah akun wali
+            </Link>
           </div>
-          {modeWali === 'baru' ? (
+          <p className="sub">
+            Pilih akun wali yang sudah terdaftar di {user?.namaPosyandu ?? 'Posyandu'}. Akun wali dibuat
+            terpisah melalui halaman Akun wali.
+          </p>
+
+          {loadingWali ? (
+            <Skeleton height={56} />
+          ) : galatWali ? (
+            <div className="callout callout--danger" role="alert">
+              <span className="callout__icon" aria-hidden="true">!</span>
+              <span>{galatWali}</span>
+            </div>
+          ) : waliList.length === 0 ? (
             <>
-              <Field label="Nama wali" htmlFor="wali-nama">
-                <input id="wali-nama" value={waliNama} onChange={(e) => setWaliNama(e.target.value)} placeholder="Nama lengkap wali" />
-              </Field>
-              <Field label="Nama pengguna wali" htmlFor="wali-username" helper="Dipakai wali untuk masuk (3–30 karakter).">
-                <input id="wali-username" value={waliUsername} onChange={(e) => setWaliUsername(e.target.value)} placeholder="sari.wali" />
-              </Field>
+              <div className="callout callout--warn">
+                <span className="callout__icon" aria-hidden="true">!</span>
+                <span>
+                  Belum ada akun wali di {user?.namaPosyandu ?? 'Posyandu'}. Buat akun wali terlebih
+                  dahulu sebelum mendaftarkan anak.
+                </span>
+              </div>
+              <Link className="btn btn--secondary" to="/kader/wali/tambah">
+                Tambah akun wali
+              </Link>
             </>
-          ) : null}
-          <Field label="Email wali" htmlFor="wali-email">
-            <input
-              id="wali-email"
-              type="email"
-              value={waliEmail}
-              onChange={(e) => setWaliEmail(e.target.value)}
-              placeholder="wali@email.test"
-            />
-          </Field>
-          {modeWali === 'baru' ? (
-            <Field label="Nomor HP wali" htmlFor="wali-kontak" helper="Dipakai untuk pemulihan akun.">
-              <input id="wali-kontak" type="tel" value={waliKontak} onChange={(e) => setWaliKontak(e.target.value)} placeholder="08xxxxxxxxxx" />
-            </Field>
-          ) : null}
-          <div className="callout callout--info">
-            <span className="callout__icon" aria-hidden="true">i</span>
-            <span>
-              {modeWali === 'baru'
-                ? 'Sistem mengirim undangan aktivasi ke email wali. Wali menyetel kata sandi lalu menyetujui pengolahan data; anak berstatus Menunggu Consent sampai consent aktif.'
-                : 'Akun wali yang sudah aktif langsung ditautkan dan menerima notifikasi permintaan persetujuan.'}
-            </span>
-          </div>
+          ) : (
+            <>
+              <Field label="Wali" htmlFor="wali-pilih" helper="Akun wali dapat langsung ditautkan meski masih menunggu aktivasi.">
+                <select
+                  id="wali-pilih"
+                  value={idWali}
+                  onChange={(e) => setIdWali(e.target.value)}
+                  style={{ width: '100%', border: 0, background: 'transparent', padding: '12px 14px', font: 'inherit' }}
+                >
+                  <option value="">— Pilih akun wali —</option>
+                  {waliList.map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {w.nama} · {w.email} ({w.statusAkun === 'aktif' ? 'Aktif' : 'Menunggu aktivasi'})
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              {waliTerpilih ? (
+                <div className="callout callout--info">
+                  <span className="callout__icon" aria-hidden="true">i</span>
+                  <span>
+                    Wali <strong>{waliTerpilih.nama}</strong> ({waliTerpilih.email}) ·{' '}
+                    {waliTerpilih.statusAkun === 'aktif'
+                      ? 'akun aktif — akan menerima notifikasi permintaan persetujuan.'
+                      : 'akun menunggu aktivasi — undangan aktivasi sudah dikirim saat akun dibuat.'}{' '}
+                    Anak berstatus <strong>Menunggu Consent</strong> sampai wali menyetujui pengolahan data.
+                  </span>
+                </div>
+              ) : (
+                <div className="callout callout--info">
+                  <span className="callout__icon" aria-hidden="true">i</span>
+                  <span>
+                    Anak ditautkan ke akun wali dan berstatus <strong>Menunggu Consent</strong> sampai
+                    wali menyetujui pengolahan data.
+                  </span>
+                </div>
+              )}
+            </>
+          )}
         </section>
 
         <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-          <Button type="submit" loading={loading} loadingLabel="Menyimpan…">
+          <Button type="submit" loading={loading} loadingLabel="Menyimpan…" disabled={waliList.length === 0}>
             Simpan &amp; kirim permintaan consent
           </Button>
           <Link className="btn btn--secondary" to="/kader/anak">

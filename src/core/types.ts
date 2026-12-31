@@ -251,7 +251,7 @@ export interface TambahAnakResult {
     email: string;
     username?: string | null;
     dibuatBaru: boolean;
-    statusAktivasi?: 'aktif' | 'menunggu_aktivasi';
+    statusAktivasi?: string;
     undangan?: {
       id: string;
       status: string;
@@ -260,6 +260,37 @@ export interface TambahAnakResult {
     } | null;
   };
   consent: DataConsent | null;
+}
+
+export interface WaliAkunRingkas {
+  id: string;
+  nama: string;
+  email: string;
+  username: string | null;
+  kontak: string | null;
+  statusAkun: string;
+  dibuatPada: string;
+  jumlahAnak: number;
+  undangan: {
+    id: string;
+    status: 'menunggu' | 'aktif' | 'kedaluwarsa' | 'dibatalkan';
+    kedaluwarsa: string;
+  } | null;
+}
+
+export interface TambahWaliResult {
+  id: string;
+  nama: string;
+  email: string;
+  username: string;
+  kontak: string;
+  statusAkun: string;
+  undangan: {
+    id: string;
+    status: string;
+    kedaluwarsa: string;
+    tautanDemo?: string;
+  };
 }
 
 export interface HasilPertumbuhan {
@@ -708,9 +739,9 @@ export interface InfoAktivasi {
   nama: string;
   email: string;
   username: string;
-  namaAnak: string;
+  namaAnak: string | null;
   namaPosyandu: string;
-  idAnak: string;
+  idAnak: string | null;
   kedaluwarsa: string;
 }
 

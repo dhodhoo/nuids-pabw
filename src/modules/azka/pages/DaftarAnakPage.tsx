@@ -109,9 +109,14 @@ export function DaftarAnakPage() {
             <h1 className="h1">Daftar anak</h1>
             <p className="sub">{user?.namaPosyandu ?? 'Posyandu'} · {items.length} anak</p>
           </div>
-          <Button onClick={() => navigate('/kader/anak/tambah')}>
-            <Plus size={16} aria-hidden="true" /> Tambah anak
-          </Button>
+          <div className="row" style={{ gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+            <Link className="btn btn--secondary" to="/kader/wali">
+              Akun wali
+            </Link>
+            <Button onClick={() => navigate('/kader/anak/tambah')}>
+              <Plus size={16} aria-hidden="true" /> Tambah anak
+            </Button>
+          </div>
         </div>
 
         <div className="field" style={{ marginBottom: 0 }}>

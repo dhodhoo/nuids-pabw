@@ -4,7 +4,7 @@ import { ClipboardList, MailPlus, Trash2 } from 'lucide-react';
 import { AppLayout, Button, ConfirmDialog, Field, Skeleton, StatusBadge, Toast } from '../../../components';
 import { useAuth } from '../../../core/auth';
 import { ApiError } from '../../../core/api';
-import { anakApi, pendaftaranApi } from '../../../core/endpoints';
+import { anakApi, kaderWaliApi } from '../../../core/endpoints';
 import { kaderNav } from '../../../core/navigation';
 import {
   formatRupiah,
@@ -136,10 +136,15 @@ export function DetailAnakPage() {
   }
 
   async function kirimUlangUndangan() {
+    const idWali = data?.waliAkun?.id;
+    if (!idWali) {
+      setGalatUndangan('Akun wali belum tertaut ke anak ini.');
+      return;
+    }
     setGalatUndangan('');
     setProsesUndangan('kirim');
     try {
-      const res = await pendaftaranApi.kirimUlangUndanganWali(childId);
+      const res = await kaderWaliApi.kirimUlang(idWali);
       setUndanganDemo(res.tautanDemo ?? '');
       setToast('Undangan aktivasi wali dikirim ulang.');
       await muat();
@@ -151,10 +156,15 @@ export function DetailAnakPage() {
   }
 
   async function batalkanUndangan() {
+    const idWali = data?.waliAkun?.id;
+    if (!idWali) {
+      setGalatUndangan('Akun wali belum tertaut ke anak ini.');
+      return;
+    }
     setGalatUndangan('');
     setProsesUndangan('batal');
     try {
-      await pendaftaranApi.batalkanUndanganWali(childId);
+      await kaderWaliApi.batalkanUndangan(idWali);
       setUndanganDemo('');
       setToast('Undangan aktivasi dibatalkan.');
       await muat();
@@ -316,13 +326,18 @@ export function DetailAnakPage() {
         <section className="card stack">
           <div className="row row--between">
             <h2 className="h3">Akun wali &amp; undangan aktivasi</h2>
-            {data.waliAkun ? (
-              <StatusBadge
-                label={data.waliAkun.statusAkun === 'aktif' ? 'Akun aktif' : 'Menunggu aktivasi'}
-                status={data.waliAkun.statusAkun === 'aktif' ? 'ok' : 'warn'}
-                size="sm"
-              />
-            ) : null}
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+              {data.waliAkun ? (
+                <StatusBadge
+                  label={data.waliAkun.statusAkun === 'aktif' ? 'Akun aktif' : 'Menunggu aktivasi'}
+                  status={data.waliAkun.statusAkun === 'aktif' ? 'ok' : 'warn'}
+                  size="sm"
+                />
+              ) : null}
+              <Link className="link body-sm" to="/kader/wali">
+                Kelola akun wali
+              </Link>
+            </div>
           </div>
           {data.waliAkun ? (
             <div className="stack" style={{ gap: 6 }}>

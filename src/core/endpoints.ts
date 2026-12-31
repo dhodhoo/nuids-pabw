@@ -12,6 +12,8 @@ import type {
   ReminderResponse,
   SimpanKunjunganResult,
   TambahAnakResult,
+  TambahWaliResult,
+  WaliAkunRingkas,
   WaliDashboard,
 } from './types';
 
@@ -26,14 +28,7 @@ export const anakApi = {
     tanggalLahir: string;
     jenisKelamin: 'L' | 'P';
     namaIbu?: string;
-    wali: {
-      mode?: 'baru' | 'ada';
-      idWali?: string;
-      nama?: string;
-      username?: string;
-      email: string;
-      kontak?: string;
-    };
+    wali: { idWali: string };
   }) => api<TambahAnakResult>('/anak', { method: 'POST', body: payload }),
   ubah: (
     id: string,
@@ -211,7 +206,7 @@ export const pendaftaranApi = {
     }),
   infoAktivasi: (token: string) => api<import('./types').InfoAktivasi>(`/pendaftaran/aktivasi/${encodeURIComponent(token)}`),
   aktivasi: (token: string, kataSandi: string) =>
-    api<{ ok: boolean; idAnak: string; accessToken: string; user: import('./api').SessionUser }>('/pendaftaran/aktivasi', {
+    api<{ ok: boolean; idAnak: string | null; accessToken: string; user: import('./api').SessionUser }>('/pendaftaran/aktivasi', {
       method: 'POST',
       body: { token, kataSandi },
     }),
@@ -227,18 +222,25 @@ export const pendaftaranApi = {
       method: 'POST',
       body: { aksi, alasan },
     }),
-  kirimUlangUndanganWali: (idAnak: string) =>
-    api<{ ok: boolean; id: string; kedaluwarsa: string; tautanDemo?: string }>(`/kader/posyandu/anak/${idAnak}/undangan/kirim-ulang`, {
-      method: 'POST',
-    }),
-  batalkanUndanganWali: (idAnak: string) =>
-    api<{ ok: boolean }>(`/kader/posyandu/anak/${idAnak}/undangan`, { method: 'DELETE' }),
   panelKonsulen: () => api<import('./types').PanelKonsulenResponse>('/konsulen/posyandu'),
   ajukanTautan: (kodePosyandu: string) =>
     api<{ ok: boolean; idPosyandu: string; namaPosyandu: string; pesan: string }>('/konsulen/posyandu/tautan', {
       method: 'POST',
       body: { kodePosyandu },
     }),
+};
+
+// Pengelolaan akun wali oleh Kader (dibuat terpisah dari tambah anak).
+export const kaderWaliApi = {
+  daftar: () => api<{ data: WaliAkunRingkas[] }>('/kader/wali'),
+  tambah: (payload: { nama: string; username: string; email: string; kontak: string }) =>
+    api<TambahWaliResult>('/kader/wali', { method: 'POST', body: payload }),
+  kirimUlang: (idWali: string) =>
+    api<{ ok: boolean; kedaluwarsa: string; tautanDemo?: string }>(`/kader/wali/${idWali}/kirim-ulang`, {
+      method: 'POST',
+    }),
+  batalkanUndangan: (idWali: string) =>
+    api<{ ok: boolean }>(`/kader/wali/${idWali}/undangan`, { method: 'DELETE' }),
 };
 
 // Pengaturan akun sendiri (semua peran) dan profil Posyandu (Kader).

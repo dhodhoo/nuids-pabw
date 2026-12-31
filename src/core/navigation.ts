@@ -13,6 +13,7 @@ export interface NavItem {
 export const kaderNav: NavItem[] = [
   { to: '/kader/antrean', label: 'Antrean', icon: ListChecks },
   { to: '/kader/anak', label: 'Anak', icon: Users },
+  { to: '/kader/wali', label: 'Wali', icon: UserRound },
   { to: '/kader/reminder', label: 'Reminder', icon: CalendarClock },
   { to: '/kader/posyandu', label: 'Posyandu', icon: ShieldCheck },
   { to: '/kader/pengaturan', label: 'Pengaturan', icon: Settings },
