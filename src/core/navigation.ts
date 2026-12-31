@@ -35,7 +35,6 @@ export const waliNav: NavItem[] = [
   { to: '/wali', label: 'Anak', icon: UserRound, end: true },
   { to: '/wali/grafik', label: 'Grafik', icon: ChartLine },
   { to: '/wali/saran', label: 'Saran', icon: Utensils },
-  { to: '/wali/notifikasi', label: 'Notifikasi', icon: Bell },
   { to: '/wali/pengaturan', label: 'Pengaturan', icon: Settings },
 ]
 

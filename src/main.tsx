@@ -13,9 +13,10 @@ try {
   // preferensi tema tidak tersedia
 }
 
+// future flag: perilaku React Router v7 (tanpa peringatan di konsol).
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <App />
     </BrowserRouter>
   </StrictMode>,

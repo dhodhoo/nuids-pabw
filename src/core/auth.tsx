@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { Logo } from '../components/Logo';
 import { api, ambilToken, ambilUserTersimpan, hapusSesi, simpanSesi } from './api';
 import type { SessionUser } from './api';
 
@@ -121,7 +122,9 @@ export function RequireAuth({ peran, children }: { peran?: SessionUser['peran'][
 
   if (!siap) {
     return (
-      <main className="page" style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <main className="splash" aria-busy="true" aria-live="polite">
+        <Logo size={52} />
+        <span className="spinner splash__spinner" aria-hidden="true" />
         <p className="sub">Memuat sesi…</p>
       </main>
     );

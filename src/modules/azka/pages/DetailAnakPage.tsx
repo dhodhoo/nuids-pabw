@@ -499,7 +499,7 @@ export function DetailAnakPage() {
             <p className="sub">Belum ada kunjungan tercatat.</p>
           ) : (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th>Tanggal</th>
@@ -511,10 +511,10 @@ export function DetailAnakPage() {
                 <tbody>
                   {[...data.kunjungan].reverse().map((k) => (
                     <tr key={k.id}>
-                      <td>{formatTanggalJam(k.tanggalUkur)}</td>
-                      <td>{k.beratKg} kg</td>
-                      <td>{k.tinggiCm} cm</td>
-                      <td>
+                      <td data-label="Tanggal">{formatTanggalJam(k.tanggalUkur)}</td>
+                      <td data-label="BB">{k.beratKg} kg</td>
+                      <td data-label="TB">{k.tinggiCm} cm</td>
+                      <td data-label="Alert">
                         <StatusBadge
                           label={k.alertLabel}
                           status={k.alert === 'konsultasi' ? 'danger' : k.alert === 'pemantauan' ? 'warn' : 'ok'}

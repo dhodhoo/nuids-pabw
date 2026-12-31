@@ -47,6 +47,8 @@ Halaman `/login` juga menyediakan tombol masuk cepat untuk akun demo Kader, Kons
 - `src/core/` — API client (`api.ts`), sesi login & guard (`auth.tsx`), halaman auth publik (`LoginPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `RegisterKaderPage`, `RegisterKonsulenPage`, `AktivasiWaliPage`, `TerimaAjakanPage`), tipe (`types.ts`), endpoint (`endpoints.ts`), navigasi (`navigation.ts`), registry route (`registry.ts`).
 - `src/components/` — komponen UI bersama: `AppLayout`, `AppBar`, `BottomNav`, `Button`, `Field`, `StatusBadge`, `GrowthChart`, `ConfirmDialog`, `Toast`, `EmptyState`, `Skeleton`, `OfflineBanner`, `Logo`, `NotificationBell`, `Stepper`.
 - `src/styles/` — token warna (`tokens.css`) dan stylesheet aplikasi (`app.css`), termasuk mode gelap dan gaya cetak dokumen.
+- `public/` — logo Nuids (`nuids-logo.png`) dan font Plus Jakarta Sans yang di-host sendiri (`fonts/`, lisensi OFL) — tidak ada permintaan ke CDN.
+- `UI-UX-CHANGELOG.md` — catatan perbaikan UI/UX terbaru (apa yang berubah dan di file mana).
 - `src/modules/` — halaman per pemilik modul; setiap folder wajib punya `routes.tsx` dan path unik:
   - `azka/` — daftar/tambah/detail anak, panel Posyandu (Kader & Konsulen), consent wali.
   - `fasya/` — rekomendasi gizi Kader, beranda/grafik/riwayat/saran/dokumen rujukan wali.

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { Eye, EyeOff, LogIn, UserRound, Stethoscope, HeartHandshake } from 'lucide-react';
+import { Eye, EyeOff, LogIn, UserRound, Stethoscope, HeartHandshake, Ruler, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button, Field, Logo } from '../components';
 import { homeUntuk, useAuth } from './auth';
 import { ApiError } from './api';
@@ -61,6 +61,23 @@ export function LoginPage() {
   return (
     <main className="authpage">
       <section className="authpage__brand" aria-hidden="true">
+        {/* hiasan: kurva pertumbuhan dengan pita "zona normal" */}
+        <svg className="authpage__deco" viewBox="0 0 600 240" preserveAspectRatio="none">
+          <path d="M0 200 C 90 120, 170 100, 260 70 S 420 45, 600 20 L600 60 C 420 85, 350 105, 260 130 S 90 170, 0 230 Z" fill="rgb(255 255 255 / .10)" />
+          <path d="M0 200 C 90 120, 170 100, 260 70 S 420 45, 600 20" fill="none" stroke="rgb(255 255 255 / .55)" strokeWidth="3" strokeLinecap="round" />
+          <path d="M0 170 C 90 95, 170 75, 260 45 S 420 20, 600 -5" fill="none" stroke="rgb(255 255 255 / .30)" strokeWidth="1.5" strokeDasharray="6 5" />
+          <path d="M0 230 C 90 165, 170 125, 260 95 S 420 70, 600 45" fill="none" stroke="rgb(255 255 255 / .30)" strokeWidth="1.5" strokeDasharray="6 5" />
+          {[
+            [60, 168],
+            [150, 112],
+            [240, 76],
+            [330, 56],
+            [420, 42],
+            [510, 30],
+          ].map(([cx, cy]) => (
+            <circle key={cx} cx={cx} cy={cy} r="5" fill="#fff" stroke="#1D4ED8" strokeWidth="2" />
+          ))}
+        </svg>
         <div className="authpage__brandinner">
           <Logo size={56} />
           <h2 className="authpage__title">Nuids</h2>
@@ -68,13 +85,42 @@ export function LoginPage() {
             Pemantauan pertumbuhan &amp; gizi anak Posyandu — dari penimbangan, skrining z-score, eskalasi
             Konsulen, hingga rekomendasi gizi yang terverifikasi.
           </p>
+          <ul className="authpage__features">
+            <li>
+              <span className="authpage__feature-icon">
+                <Ruler size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Pencatatan cepat di Posyandu</strong>
+                Berat &amp; tinggi badan langsung dihitung dengan standar z-score WHO.
+              </span>
+            </li>
+            <li>
+              <span className="authpage__feature-icon">
+                <ShieldCheck size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Eskalasi ke Konsulen</strong>
+                Kasus gizi kurang tertangani lebih awal, lengkap dengan dokumen rujukan.
+              </span>
+            </li>
+            <li>
+              <span className="authpage__feature-icon">
+                <HeartHandshake size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Orang tua ikut memantau</strong>
+                Grafik, riwayat, dan saran gizi anak selalu di tangan wali.
+              </span>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section className="authpage__panel">
         <div className="authpage__form">
-          <div className="row">
-            <Logo />
+          <div className="row" style={{ alignItems: 'flex-start' }}>
+            <Logo size={44} />
             <div>
               <h1 className="h1">Masuk ke Nuids</h1>
               <p className="sub">Gunakan akun Kader, Konsulen, atau Orang Tua/Wali.</p>
@@ -85,7 +131,7 @@ export function LoginPage() {
             {error ? (
               <div className="callout callout--danger" role="alert">
                 <span className="callout__icon" aria-hidden="true">
-                  !
+                  <TriangleAlert size={14} strokeWidth={2.4} />
                 </span>
                 <span>{error}</span>
               </div>
@@ -97,6 +143,7 @@ export function LoginPage() {
                 name="identitas"
                 type="text"
                 autoComplete="username"
+                autoCapitalize="none"
                 placeholder="kader@nuids.test atau rina.kader"
                 value={identitas}
                 onChange={(e) => setIdentitas(e.target.value)}
@@ -110,7 +157,7 @@ export function LoginPage() {
                   name="password"
                   type={lihat ? 'text' : 'password'}
                   autoComplete="current-password"
-                  placeholder="••••••••"
+                  placeholder="Minimal 6 karakter"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   style={{ flex: 1, minWidth: 0 }}
@@ -119,6 +166,7 @@ export function LoginPage() {
                   type="button"
                   className="iconbtn"
                   aria-label={lihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                  aria-pressed={lihat}
                   onClick={() => setLihat((v) => !v)}
                 >
                   {lihat ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
@@ -136,8 +184,10 @@ export function LoginPage() {
               <LogIn size={18} aria-hidden="true" /> Masuk
             </Button>
 
-            <div className="stack" style={{ gap: 8 }}>
-              <p className="sub" style={{ textAlign: 'center' }}>Atau masuk cepat dengan akun demo</p>
+            <div className="stack" style={{ gap: 10 }}>
+              <div className="authpage__divider">
+                <span>Atau masuk cepat dengan akun demo</span>
+              </div>
               <div className="demo-login" role="group" aria-label="Masuk sebagai akun demo">
                 {AKUN_DEMO.map(({ peran, label, identitas, ikon: Ikon }) => (
                   <Button
@@ -156,25 +206,25 @@ export function LoginPage() {
               </div>
             </div>
 
-            <div className="stack" style={{ gap: 6 }}>
-              <p className="sub" style={{ textAlign: 'center' }}>Belum punya akun?</p>
-              <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap', gap: 12 }}>
-                <Link className="link body-sm" to="/daftar-kader">
-                  Daftar sebagai Kader
+            <div className="stack" style={{ gap: 10 }}>
+              <p className="sub" style={{ textAlign: 'center' }}>
+                Belum punya akun?
+              </p>
+              <div className="authpage__links">
+                <Link className="btn btn--secondary btn--sm" to="/daftar-kader">
+                  <UserRound size={16} aria-hidden="true" /> Daftar sebagai Kader
                 </Link>
-                <Link className="link body-sm" to="/daftar-konsulen">
-                  Daftar sebagai Konsulen
+                <Link className="btn btn--secondary btn--sm" to="/daftar-konsulen">
+                  <Stethoscope size={16} aria-hidden="true" /> Daftar sebagai Konsulen
                 </Link>
               </div>
-              <p className="sub" style={{ textAlign: 'center', fontSize: 12 }}>
+              <p className="authpage__note">
                 Akun Orang Tua/Wali dibuat melalui undangan email dari Kader Posyandu.
               </p>
             </div>
           </form>
 
-          <p className="sub" style={{ textAlign: 'center' }}>
-            Nuids · Kelompok 7 · Universitas Telkom
-          </p>
+          <p className="authpage__note">Nuids · Kelompok 7 · Universitas Telkom</p>
         </div>
       </section>
     </main>

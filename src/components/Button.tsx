@@ -28,7 +28,13 @@ export function Button({
   if (className) cls += ' ' + className
 
   return (
-    <button type="button" className={cls} disabled={disabled || loading} {...rest}>
+    <button
+      type="button"
+      className={cls}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {loading ? (
         <>
           <span className="spinner" aria-hidden="true" />

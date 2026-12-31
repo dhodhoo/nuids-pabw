@@ -154,7 +154,7 @@ export function WaliGrafikPage() {
                     <GrowthChart grafik={grafik} />
                   ) : (
                     <div className="table-wrap">
-                      <table className="table">
+                      <table className="table table--stack">
                         <thead>
                           <tr>
                             <th>{indikator === 'bbtb' ? 'TB (cm)' : 'Umur (bulan)'}</th>
@@ -170,11 +170,11 @@ export function WaliGrafikPage() {
                           ) : (
                             titikIndikator.map((t, i) => (
                               <tr key={i}>
-                                <td>{angka(t.xValue)} {indikator === 'bbtb' ? 'cm' : 'bln'}</td>
-                                <td>{angka(t.nilai)} {indikator === 'tbu' ? 'cm' : 'kg'}</td>
-                                <td>{angka(t.median)} {indikator === 'tbu' ? 'cm' : 'kg'}</td>
-                                <td>{t.zTeks}</td>
-                                <td>
+                                <td data-label={indikator === 'bbtb' ? 'TB' : 'Umur'}>{angka(t.xValue)} {indikator === 'bbtb' ? 'cm' : 'bln'}</td>
+                                <td data-label={indikator === 'tbu' ? 'TB' : 'BB'}>{angka(t.nilai)} {indikator === 'tbu' ? 'cm' : 'kg'}</td>
+                                <td data-label="Median">{angka(t.median)} {indikator === 'tbu' ? 'cm' : 'kg'}</td>
+                                <td data-label="Z-score">{t.zTeks}</td>
+                                <td data-label="Status">
                                   <StatusBadge
                                     label={t.statusLabel}
                                     status={statusKeBadge(t.status)}

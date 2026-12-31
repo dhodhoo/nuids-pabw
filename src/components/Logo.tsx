@@ -3,7 +3,7 @@ interface Props {
   className?: string
 }
 
-// Logo Nuids (gambar nuids-logo.png) di dalam tile putih agar terbaca di tema terang/gelap.
+// Logo Nuids (gambar nuids-logo.png, latar transparan) tanpa tile background.
 export function Logo({ size = 34, className }: Props) {
   return (
     <span

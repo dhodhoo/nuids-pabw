@@ -16,11 +16,11 @@ export function Toast({ message, tone = 'ok', onDone }: Props) {
   }, [message, onDone])
 
   return (
-    <div className="toast" role="status">
+    <div className={'toast' + (tone === 'error' ? ' toast--error' : '')} role={tone === 'error' ? 'alert' : 'status'}>
       {tone === 'ok' ? (
-        <CheckCircle2 size={18} aria-hidden="true" />
+        <CheckCircle2 size={20} aria-hidden="true" />
       ) : (
-        <TriangleAlert size={18} aria-hidden="true" />
+        <TriangleAlert size={20} aria-hidden="true" />
       )}
       <span>{message}</span>
     </div>

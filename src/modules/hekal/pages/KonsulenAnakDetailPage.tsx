@@ -152,7 +152,7 @@ export function KonsulenAnakDetailPage() {
             <p className="sub">Belum ada kunjungan tercatat.</p>
           ) : (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th>Tanggal</th>
@@ -169,13 +169,13 @@ export function KonsulenAnakDetailPage() {
                     const ix = (kunci: string) => k.indeks.find((i) => i.kunci === kunci);
                     return (
                       <tr key={k.id}>
-                        <td>{formatTanggalPanjang(k.tanggalUkur)}</td>
-                        <td>{k.tinggiCm} cm</td>
-                        <td>{k.beratKg} kg</td>
-                        <td>{ix('tbu')?.zTeks ?? '-'}</td>
-                        <td>{ix('bbu')?.zTeks ?? '-'}</td>
-                        <td>{ix('bbtb')?.zTeks ?? '-'}</td>
-                        <td>
+                        <td data-label="Tanggal">{formatTanggalPanjang(k.tanggalUkur)}</td>
+                        <td data-label="TB">{k.tinggiCm} cm</td>
+                        <td data-label="BB">{k.beratKg} kg</td>
+                        <td data-label="TB/U">{ix('tbu')?.zTeks ?? '-'}</td>
+                        <td data-label="BB/U">{ix('bbu')?.zTeks ?? '-'}</td>
+                        <td data-label="BB/TB">{ix('bbtb')?.zTeks ?? '-'}</td>
+                        <td data-label="Alert">
                           <StatusBadge label={k.alertLabel} status={alertKeStatus(k.alert)} size="sm" />
                         </td>
                       </tr>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { AppLayout, Button, StatusBadge } from '../../../components';
+import { AppLayout, Button, EmptyState, StatusBadge } from '../../../components';
 import { useAuth } from '../../../core/auth';
 import type { AntreanResponse, ItemAntrean } from '../../../core/types';
 import { ridhoApi } from '../api';
@@ -178,23 +178,23 @@ export function AntreanPage() {
 
         {ringkasan ? (
           <div className="stats stats--auto">
-            <div className="stat">
+            <div className="stat stat--primary">
               <span className="stat__value">{ringkasan.totalAnak}</span>
               <span className="stat__label">Anak terdaftar</span>
             </div>
-            <div className="stat">
+            <div className="stat stat--ok">
               <span className="stat__value">{ringkasan.sudahDiukurHariIni}</span>
               <span className="stat__label">Sudah diukur hari ini</span>
             </div>
-            <div className="stat">
+            <div className="stat stat--info">
               <span className="stat__value">{ringkasan.belumDiukurHariIni}</span>
               <span className="stat__label">Belum diukur hari ini</span>
             </div>
-            <div className="stat">
+            <div className={`stat ${ringkasan.belumDieskalasi > 0 ? 'stat--danger' : 'stat--ok'}`}>
               <span className="stat__value">{ringkasan.belumDieskalasi}</span>
               <span className="stat__label">Belum dieskalasi</span>
             </div>
-            <div className="stat">
+            <div className={`stat ${ringkasan.menungguConsent > 0 ? 'stat--warn' : 'stat--ok'}`}>
               <span className="stat__value">{ringkasan.menungguConsent}</span>
               <span className="stat__label">Menunggu consent</span>
             </div>
@@ -279,10 +279,11 @@ export function AntreanPage() {
             <div className="skeleton" style={{ height: 120 }} />
           </div>
         ) : items.length === 0 ? (
-          <div className="card">
-            <p className="h3">Tidak ada anak yang cocok</p>
-            <p className="sub">Ubah kata kunci atau filter untuk melihat anak lain.</p>
-          </div>
+          <EmptyState
+            title="Tidak ada anak yang cocok"
+            description="Ubah kata kunci atau filter untuk melihat anak lain."
+            icon={Search}
+          />
         ) : (
           <div className="stack">
             {belumDiukur.length > 0 ? (

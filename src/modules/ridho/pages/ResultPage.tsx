@@ -326,7 +326,7 @@ export function ResultPage() {
                     <p className="sub">Belum ada riwayat.</p>
                   ) : (
                     <div className="table-wrap">
-                      <table className="table">
+                      <table className="table table--stack">
                         <thead>
                           <tr>
                             <th>Tanggal</th>
@@ -341,10 +341,10 @@ export function ResultPage() {
                             const aktif = kunjungan?.id === r.id;
                             return (
                               <tr key={r.id} className={aktif ? 'table__row--active' : undefined}>
-                                <td>{formatTanggalPanjang(r.tanggalUkur)}</td>
-                                <td>{formatKg(r.beratKg)}</td>
-                                <td>{formatCm(r.tinggiCm)}</td>
-                                <td>{r.alertLabel}</td>
+                                <td data-label="Tanggal">{formatTanggalPanjang(r.tanggalUkur)}</td>
+                                <td data-label="BB">{formatKg(r.beratKg)}</td>
+                                <td data-label="TB">{formatCm(r.tinggiCm)}</td>
+                                <td data-label="Status">{r.alertLabel}</td>
                                 <td>
                                   {aktif ? (
                                     <StatusBadge label="Ditampilkan" status="info" size="sm" />

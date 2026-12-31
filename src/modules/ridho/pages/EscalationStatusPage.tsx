@@ -362,7 +362,7 @@ export function EscalationStatusPage() {
           <div className="card stack">
             <h2 className="h2">Riwayat kunjungan</h2>
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th>Tanggal</th>
@@ -374,10 +374,10 @@ export function EscalationStatusPage() {
                 <tbody>
                   {[...riwayat].reverse().map((r) => (
                     <tr key={r.id}>
-                      <td>{formatTanggalPanjang(r.tanggalUkur)}</td>
-                      <td>{formatKg(r.beratKg)}</td>
-                      <td>{formatCm(r.tinggiCm)}</td>
-                      <td>{r.alertLabel}</td>
+                      <td data-label="Tanggal">{formatTanggalPanjang(r.tanggalUkur)}</td>
+                      <td data-label="BB">{formatKg(r.beratKg)}</td>
+                      <td data-label="TB">{formatCm(r.tinggiCm)}</td>
+                      <td data-label="Status">{r.alertLabel}</td>
                     </tr>
                   ))}
                 </tbody>
