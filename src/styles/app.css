@@ -414,6 +414,12 @@ p {
   white-space: nowrap;
 }
 
+.bottomnav--compact .bottomnav__item {
+  font-size: 11px;
+  line-height: 14px;
+  gap: 3px;
+}
+
 @media (max-width: 359px) {
   .bottomnav__item {
     font-size: 11px;
