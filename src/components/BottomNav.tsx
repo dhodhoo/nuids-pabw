@@ -6,13 +6,16 @@ export function BottomNav({ items }: { items: NavItem[] }) {
   return (
     <nav
       className="bottomnav"
-      style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}
+      style={{
+        gridTemplateColumns: `repeat(${items.length}, 1fr)`,
+        fontSize: items.length > 5 ? 12 : undefined,
+      }}
       aria-label="Navigasi utama"
     >
       {items.map(({ to, label, icon: Icon, end }) => (
         <NavLink key={to} to={to} end={end} className="bottomnav__item">
           <Icon size={24} aria-hidden="true" />
-          {label}
+          <span className="bottomnav__label">{label}</span>
         </NavLink>
       ))}
     </nav>
