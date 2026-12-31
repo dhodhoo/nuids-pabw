@@ -91,7 +91,7 @@ export function RegisterKonsulenPage() {
               <p className="sub">Lengkapi data verifikasi praktik.</p>
             </div>
           </div>
-          <form className="card stack" onSubmit={handleSubmit} noValidate>
+          <form className="stack" onSubmit={handleSubmit} noValidate>
             {error ? (
               <div className="callout callout--danger" role="alert">
                 <span className="callout__icon" aria-hidden="true">!</span>
@@ -106,6 +106,9 @@ export function RegisterKonsulenPage() {
                 data Posyandu tersebut.
               </span>
             </div>
+
+            <section className="card stack" aria-labelledby="konsulen-langkah-1">
+            <h2 className="h3 authform-step" id="konsulen-langkah-1"><span className="authform-step__num" aria-hidden="true">1</span>Data akun</h2>
             <div className="grid2">
               <Field label="Nama lengkap (dengan gelar)" htmlFor="kons-nama">
                 <input id="kons-nama" value={nama} onChange={(e) => setNama(e.target.value)} placeholder="dr. Nama, Sp.A" />
@@ -125,6 +128,12 @@ export function RegisterKonsulenPage() {
               <Field label="NIK (opsional)" htmlFor="kons-nik" helper="16 digit angka.">
                 <input id="kons-nik" value={nik} inputMode="numeric" maxLength={16} onChange={(e) => setNik(e.target.value.replace(/\D/g, ''))} />
               </Field>
+            </div>
+            </section>
+
+            <section className="card stack" aria-labelledby="konsulen-langkah-2">
+            <h2 className="h3 authform-step" id="konsulen-langkah-2"><span className="authform-step__num" aria-hidden="true">2</span>Data izin praktik</h2>
+            <div className="grid2">
               <Field label="Nomor SIP" htmlFor="kons-sip" helper="Sesuai Surat Izin Praktik.">
                 <input id="kons-sip" value={nomorSip} onChange={(e) => setNomorSip(e.target.value)} placeholder="SIP 1309" />
               </Field>
@@ -144,6 +153,10 @@ export function RegisterKonsulenPage() {
                 <input id="kons-bukti" value={bukti} onChange={(e) => setBukti(e.target.value)} placeholder="Nomor STR/SIP terverifikasi" />
               </Field>
             </div>
+            </section>
+
+            <section className="card stack" aria-labelledby="konsulen-langkah-3">
+            <h2 className="h3 authform-step" id="konsulen-langkah-3"><span className="authform-step__num" aria-hidden="true">3</span>Pernyataan & kirim</h2>
             <label className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
               <input type="checkbox" checked={pernyataan} onChange={(e) => setPernyataan(e.target.checked)} />
               <span className="body-sm">
@@ -156,6 +169,7 @@ export function RegisterKonsulenPage() {
             <Link className="btn btn--secondary btn--block" to="/login">
               Sudah punya akun? Masuk
             </Link>
+            </section>
           </form>
         </div>
       </section>

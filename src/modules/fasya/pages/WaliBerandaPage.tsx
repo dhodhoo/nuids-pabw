@@ -180,16 +180,30 @@ export function WaliBerandaPage() {
 
             {data && !data.aksesTerbatas ? (
               <>
-                {data.reminder && sisaHari !== null && sisaHari >= 0 && sisaHari <= 3 ? (
-                  <section className="card stack" style={{ gap: 8 }}>
-                    <div className="row">
-                      <CalendarClock size={20} aria-hidden="true" color="var(--primary)" />
-                      <h2 className="h3">Pengingat kunjungan {sisaHari === 0 ? 'hari ini' : `H-${sisaHari}`}</h2>
+                {/* jadwal Posyandu berikutnya selalu tampil; disorot bila ≤ 3 hari lagi */}
+                {data.reminder && sisaHari !== null && sisaHari >= 0 ? (
+                  <section
+                    className={'card stack jadwal' + (sisaHari <= 3 ? ' jadwal--segera' : '')}
+                    style={{ gap: 8 }}
+                    aria-label="Jadwal Posyandu berikutnya"
+                  >
+                    <div className="row row--between">
+                      <div className="row">
+                        <CalendarClock size={20} aria-hidden="true" color="var(--primary)" />
+                        <h2 className="h3">Posyandu berikutnya</h2>
+                      </div>
+                      <span className={'pill' + (sisaHari === 0 ? ' pill--ok' : sisaHari <= 3 ? ' pill--warn' : '')}>
+                        {sisaHari === 0 ? 'Hari ini' : sisaHari === 1 ? 'Besok' : `${sisaHari} hari lagi`}
+                      </span>
                     </div>
                     <p className="body-sm">
-                      {sisaHari === 0
-                        ? `Hari ini jadwal Posyandu di ${anak.posyandu} pukul ${data?.reminder?.jam ?? '08:00'}.`
-                        : `Jadwal Posyandu berikutnya ${sisaHari} hari lagi, ${formatTanggalIso(data?.reminder?.tanggalPosyandu ?? '')} pukul ${data?.reminder?.jam ?? '08:00'} di ${anak.posyandu}.`}
+                      {formatTanggalIso(data.reminder.tanggalPosyandu)} pukul {data.reminder.jam ?? '08:00'} ·{' '}
+                      {anak.posyandu}
+                    </p>
+                    <p className="sub">
+                      {sisaHari <= 3
+                        ? 'Siapkan buku KIA dan datang tepat waktu untuk penimbangan rutin.'
+                        : 'Penimbangan rutin dilakukan setiap bulan; datanglah sesuai jadwal.'}
                     </p>
                   </section>
                 ) : null}

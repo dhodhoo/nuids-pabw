@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { History } from 'lucide-react';
 import { AppLayout, Button, Field, StatusBadge, Stepper } from '../../../components';
 import { useDialogA11y } from '../../../components/useDialogA11y';
 import { useAuth } from '../../../core/auth';
@@ -303,11 +304,14 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
 
         {step === 1 ? (
           <div className="card stack">
-            <h2 className="h2">Hasil pengukuran</h2>
+            <h2 className="h2">Masukkan hasil pengukuran</h2>
             {riwayatTerakhir ? (
-              <div className={styles.mutedBox}>
-                Pengukuran terakhir {formatTanggalPanjang(riwayatTerakhir.tanggalUkur)}:{' '}
-                {formatKg(riwayatTerakhir.beratKg)}, {formatCm(riwayatTerakhir.tinggiCm)}.
+              <div className="ref-box">
+                <History size={16} aria-hidden="true" />
+                <span className="ref-box__label">Pengukuran terakhir</span>
+                <span className="ref-box__val">{formatKg(riwayatTerakhir.beratKg)}</span>
+                <span className="ref-box__val">{formatCm(riwayatTerakhir.tinggiCm)}</span>
+                <span className="sub">{formatTanggalPanjang(riwayatTerakhir.tanggalUkur)}</span>
               </div>
             ) : null}
 
@@ -502,9 +506,12 @@ export function VisitPage({ step }: { step: 1 | 2 | 3 }) {
             </div>
 
             {riwayatTerakhir ? (
-              <div className={styles.mutedBox}>
-                Sebelumnya ({formatTanggalPanjang(riwayatTerakhir.tanggalUkur)}):{' '}
-                {formatKg(riwayatTerakhir.beratKg)}, {formatCm(riwayatTerakhir.tinggiCm)}.
+              <div className="ref-box">
+                <History size={16} aria-hidden="true" />
+                <span className="ref-box__label">Kunjungan sebelumnya</span>
+                <span className="ref-box__val">{formatKg(riwayatTerakhir.beratKg)}</span>
+                <span className="ref-box__val">{formatCm(riwayatTerakhir.tinggiCm)}</span>
+                <span className="sub">{formatTanggalPanjang(riwayatTerakhir.tanggalUkur)}</span>
               </div>
             ) : null}
 

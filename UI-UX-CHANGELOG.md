@@ -80,3 +80,62 @@ ada di lapisan tampilan (token desain, stylesheet, komponen bersama) dan beberap
 
 Tidak berubah: `npm install`, lalu `npm run dev` (lihat README). Pastikan folder
 `public/fonts/` ikut terdeploy bersama `public/nuids-logo.png`.
+
+---
+
+# Tahap 2 — Tata letak & kemudahan dipahami (2026-12-31)
+
+Pada tahap ini tata letak boleh diubah. Fokusnya: halaman yang paling sering dipakai dan alur
+yang paling sering membingungkan. Tidak ada perubahan kontrak API atau rute; logika bisnis tetap.
+
+## Halaman Antrean Kader (halaman awal Kader) — `modules/ridho/pages/AntreanPage.tsx`
+
+- **Kartu cakupan hari ini**: angka besar "2 / 10 anak sudah diukur", persentase (berwarna
+  hijau/kuning/merah), dan bilah kemajuan — menggantikan 5 angka statistik mentah.
+- **4 KPI yang bisa diklik**: dalam pemantauan (→ daftar anak), perlu tindak lanjut (mengaktifkan
+  filter), belum dieskalasi, menunggu consent.
+- **Jadwal Posyandu** menjadi strip ringkas dengan tombol "Atur reminder" (sebelumnya kartu tebal).
+- **Chip filter menampilkan jumlah** ("Belum diukur hari ini 8").
+- **Kartu anak**: garis warna di tepi kiri sesuai status terakhir (merah = konsultasi, kuning =
+  pemantauan, hijau = aman); lencana yang berulang ("Belum diukur hari ini", "Pemantauan") dihapus
+  karena sudah dijelaskan oleh judul kelompok dan status; status eskalasi ditampilkan sebagai lencana.
+- **Anak yang sudah diukur** ditampilkan sebagai baris ringkas (nama · status · hasil · "Lihat hasil"),
+  jauh lebih pendek daripada kartu penuh, sehingga daftar 30+ anak tetap cepat dipindai.
+- **Keadaan "semua sudah diukur"** menampilkan pesan berhasil; keadaan kosong memakai `EmptyState`
+  dengan tombol "Tambah anak" bila memang belum ada anak.
+- **Legenda "Apa arti status pada kartu anak?"** (dapat dibuka-tutup) menjelaskan arti
+  Perlu Konsultasi / Perlu Pemantauan / Aman dan garis warna kartu.
+
+## Halaman Hasil pertumbuhan — `modules/ridho/pages/ResultPage.tsx`
+
+- Di HP urutan kartu kini **z-score → tindak lanjut/eskalasi → grafik → riwayat** (aksi dulu, baru
+  grafik); di desktop tetap dua kolom mandiri.
+- **"Cara membaca z-score"**: penjelas singkat + legenda Normal / Pemantauan / Konsultasi beserta
+  arti BB/U, TB/U, BB/TB — membantu Kader baru memahami angka yang baru dihitung.
+- Versi tabel (WHO 2006) ditampilkan sebagai pil.
+
+## Halaman Catat kunjungan — `modules/ridho/pages/VisitPage.tsx`
+
+- Judul langkah 1 "Hasil pengukuran" → **"Masukkan hasil pengukuran"** (lebih jelas bahwa ini form
+  isian, bukan hasil).
+- Nilai pengukuran terakhir/sebelumnya ditampilkan sebagai **kotak rujukan** (label + angka tebal +
+  tanggal), bukan kalimat panjang.
+
+## Beranda Orang Tua/Wali — `modules/fasya/pages/WaliBerandaPage.tsx`
+
+- **Kartu "Posyandu berikutnya" selalu tampil** (sebelumnya hanya ≤ 3 hari lagi) dengan pil hitungan
+  mundur ("10 hari lagi" / "Besok" / "Hari ini") dan saran persiapan; disorot bila ≤ 3 hari.
+
+## Pendaftaran Kader & Konsulen — `core/RegisterKaderPage.tsx`, `core/RegisterKonsulenPage.tsx`
+
+- Formulir panjang dipecah menjadi **bagian bernomor** (1 Pilih cara mendaftar · 2 Data Kader ·
+  3 Posyandu · 4 Pernyataan & kirim; Konsulen: 1 Data akun · 2 Data izin praktik · 3 Pernyataan)
+  agar tidak terlihat seperti satu formulir tak berujung.
+
+## Tata letak umum — `styles/app.css`
+
+- Grid kartu anak maksimal **dua kolom** (sebelumnya tiga di layar lebar sehingga kartu sempit).
+- Kelas baru: `.antrean-*`, `.ref-box`, `.zscore-legend`, `.jadwal--segera`, `.pill--*`,
+  `.authform-step`, `.result-col`.
+- Preferensi Anda dipertahankan: logo tanpa latar tile, navigasi Wali tanpa item Notifikasi,
+  `.table-wrap` dengan `background-color: var(--surface)`.

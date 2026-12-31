@@ -190,11 +190,11 @@ export function ResultPage() {
             )}
 
             <div className="result-grid">
-              <div className="stack">
-                <div className="card stack" style={{ gap: 0 }}>
+              <div className="result-col result-col--kiri">
+              <section className="card stack result-zscore" aria-label="Indeks z-score" style={{ gap: 0 }}>
                   <div className="row row--between" style={{ marginBottom: 8 }}>
                     <h2 className="h2">Indeks z-score</h2>
-                    <span className="sub">{hasil.versiTabel}</span>
+                    <span className="pill">{hasil.versiTabel}</span>
                   </div>
                   {hasil.indeks.map((indeks) => (
                     <div key={indeks.kunci} className="zrow">
@@ -217,9 +217,21 @@ export function ResultPage() {
                     · {formatCm(kunjungan.tinggiCm)} · {labelCaraUkur(kunjungan.caraUkur)} ·{' '}
                     {labelKondisi(kunjungan.kondisi)}
                   </p>
-                </div>
+                  <div className="zscore-legend">
+                    <p className="sub" style={{ fontWeight: 600 }}>Cara membaca z-score</p>
+                    <p className="sub">
+                      Z-score membandingkan berat/tinggi badan anak dengan standar WHO untuk usianya.
+                    </p>
+                    <ul className="zscore-legend__list">
+                      <li><StatusBadge label="Normal" status="ok" size="sm" /><span>−2 s.d. +2 SD</span></li>
+                      <li><StatusBadge label="Perlu pemantauan" status="warn" size="sm" /><span>−3 s.d. &lt; −2 SD</span></li>
+                      <li><StatusBadge label="Perlu konsultasi" status="danger" size="sm" /><span>&lt; −3 SD</span></li>
+                    </ul>
+                    <p className="sub">BB/U berat menurut umur · TB/U tinggi menurut umur · BB/TB berat menurut tinggi.</p>
+                  </div>
+              </section>
 
-                <div className="card stack">
+              <section className="card stack result-grafik">
                   <div className="row row--between">
                     <h2 className="h2">Grafik BB/U</h2>
                     <Button
@@ -256,12 +268,13 @@ export function ResultPage() {
                       </table>
                     </div>
                   ) : null}
-                </div>
+              </section>
               </div>
 
-              <div className="stack">
+              <div className="result-col">
+              <section className="card stack result-tindak" aria-label="Tindak lanjut">
                 {data.eskalasi ? (
-                  <div className="card stack">
+                  <>
                     <div className="row row--between">
                       <h2 className="h2">Eskalasi aktif</h2>
                       <StatusBadge
@@ -282,9 +295,9 @@ export function ResultPage() {
                         Lihat status eskalasi
                       </Button>
                     </div>
-                  </div>
+                  </>
                 ) : data.belumDieskalasi ? (
-                  <div className="card stack">
+                  <>
                     <h2 className="h2">Perlu eskalasi ke Konsulen</h2>
                     <p className="body-sm">
                       Hasil Growth Alert anak ini berstatus <strong>Konsultasi</strong> dan belum
@@ -293,9 +306,9 @@ export function ResultPage() {
                     <Button onClick={() => navigate(`/kader/eskalasi/${anak.id}`)}>
                       Ajukan eskalasi
                     </Button>
-                  </div>
+                  </>
                 ) : (
-                  <div className="card stack">
+                  <>
                     <h2 className="h2">Tindak lanjut</h2>
                     <p className="body-sm">
                       {hasil.alert === 'aman'
@@ -317,10 +330,11 @@ export function ResultPage() {
                         Catat kunjungan baru
                       </Button>
                     </div>
-                  </div>
+                  </>
                 )}
+              </section>
 
-                <div className="card stack">
+              <section className="card stack result-riwayat">
                   <h2 className="h2">Riwayat kunjungan</h2>
                   {data.riwayat.length === 0 ? (
                     <p className="sub">Belum ada riwayat.</p>
@@ -367,7 +381,7 @@ export function ResultPage() {
                       </table>
                     </div>
                   )}
-                </div>
+              </section>
               </div>
             </div>
           </>

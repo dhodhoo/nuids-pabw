@@ -185,7 +185,7 @@ export function RegisterKaderPage() {
             </div>
           </div>
 
-          <form className="card stack" onSubmit={handleSubmit} noValidate>
+          <form className="stack" onSubmit={handleSubmit} noValidate>
             {error ? (
               <div className="callout callout--danger" role="alert">
                 <span className="callout__icon" aria-hidden="true">!</span>
@@ -193,6 +193,8 @@ export function RegisterKaderPage() {
               </div>
             ) : null}
 
+            <section className="card stack" aria-labelledby="daftar-langkah-1">
+            <h2 className="h3 authform-step" id="daftar-langkah-1"><span className="authform-step__num" aria-hidden="true">1</span>Pilih cara mendaftar</h2>
             <div className="segment" role="group" aria-label="Mode pendaftaran">
               <button type="button" className="segment__item" aria-pressed={mode === 'klaim'} onClick={() => setMode('klaim')}>
                 Klaim Posyandu baru
@@ -210,7 +212,10 @@ export function RegisterKaderPage() {
               </span>
             </div>
 
-            <h2 className="h3">Data Kader</h2>
+            </section>
+
+            <section className="card stack" aria-labelledby="daftar-langkah-2">
+            <h2 className="h3 authform-step" id="daftar-langkah-2"><span className="authform-step__num" aria-hidden="true">2</span>Data Kader</h2>
             <div className="grid2">
               <Field label="Nama lengkap" htmlFor="kader-nama">
                 <input id="kader-nama" value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Nama sesuai SK" />
@@ -238,9 +243,12 @@ export function RegisterKaderPage() {
               </Field>
             </div>
 
+            </section>
+
+            <section className="card stack" aria-labelledby="daftar-langkah-3">
             {mode === 'klaim' ? (
               <>
-                <h2 className="h3">Posyandu yang diklaim</h2>
+                <h2 className="h3 authform-step" id="daftar-langkah-3"><span className="authform-step__num" aria-hidden="true">3</span>Posyandu yang diklaim</h2>
                 <div className="grid2">
                   <Field label="Nama Posyandu" htmlFor="pos-nama">
                     <input id="pos-nama" value={posNama} onChange={(e) => setPosNama(e.target.value)} placeholder="Posyandu Melati" />
@@ -267,7 +275,7 @@ export function RegisterKaderPage() {
               </>
             ) : (
               <>
-                <h2 className="h3">Pilih Posyandu</h2>
+                <h2 className="h3 authform-step" id="daftar-langkah-3"><span className="authform-step__num" aria-hidden="true">3</span>Pilih Posyandu</h2>
                 <Field label="Cari Posyandu" htmlFor="pos-cari">
                   <input id="pos-cari" type="search" value={cariPos} onChange={(e) => setCariPos(e.target.value)} placeholder="Nama, kode wilayah, atau kota" />
                 </Field>
@@ -308,6 +316,10 @@ export function RegisterKaderPage() {
               </>
             )}
 
+            </section>
+
+            <section className="card stack" aria-labelledby="daftar-langkah-4">
+            <h2 className="h3 authform-step" id="daftar-langkah-4"><span className="authform-step__num" aria-hidden="true">4</span>Pernyataan & kirim</h2>
             <label className="row" style={{ gap: 8, alignItems: 'flex-start' }}>
               <input type="checkbox" checked={pernyataan} onChange={(e) => setPernyataan(e.target.checked)} />
               <span className="body-sm">
@@ -321,6 +333,7 @@ export function RegisterKaderPage() {
             <Link className="btn btn--secondary btn--block" to="/login">
               Sudah punya akun? Masuk
             </Link>
+            </section>
           </form>
         </div>
       </section>
