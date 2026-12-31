@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+*.local
+.DS_Store
+tsconfig.tsbuildinfo
+
+# file lokal
+.env
+.env.*
+!.env.example
